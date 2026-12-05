@@ -213,7 +213,7 @@ $$
 |a_{kk}|\,|z_k|
 =\left|\sum_{j\ne k}a_{kj}z_j\right|
 \le\sum_{j\ne k}|a_{kj}|\,|z_j|
-\le\left(\sum_{j\ne k}|a_{kj}|\right)|z_k|,
+\le\left(\sum_{j\ne k}|a_{kj}|\right)|z_k|
 $$
 
 与严格对角占优矛盾，故 $A$ 可逆。$\square$
