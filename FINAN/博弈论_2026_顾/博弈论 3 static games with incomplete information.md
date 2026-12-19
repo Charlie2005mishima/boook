@@ -94,8 +94,8 @@ $$
 只要有人努力，作业就成功。失败收益为 0。成功的价值为 $\theta_i^2$，其中 $\theta_i \sim U[0,1]$ 是私人信息。
 假设对称的截断策略 (cut-off strategy)：存在阈值 $\hat{\theta}$ 使得当 $\theta_i > \hat{\theta}$ 时努力，否则偷懒。
 给定对手努力概率 $p^{\sigma_j} = \int_0^1 \sigma_j(\theta_j) d\theta_j$，玩家 $i$ 努力的收益为 $\theta_i^2 - c$；偷懒的收益为 $\theta_i^2 \times p^{\sigma_j}$。
-最优反应：当 $\theta_i^2 > c / (1 - p^{\sigma_j})$ 时努力。
-在对称均衡中，$p^{\sigma_1} = p^{\sigma_2} = p$。代入截断条件 $p = 1 - \sqrt{c/(1-p)}$，解得 $p = 1 - c^{1/3}$。
+最优反应：当 $\theta_i^2 > c / (1 - p^{\sigma_j})$ 时努力。在对称均衡中，$p^{\sigma_1} = p^{\sigma_2} = p$。
+代入截断条件 $p = \int_0^1 I\{ \theta_i^2 > c / (1 - p^{\sigma_j}) \} d\theta_j = 1 - \sqrt{c/(1-p)}$，解得 $p = 1 - c^{1/3}$。
 因此，本质唯一的 BNE 是：当 $\theta_i \ge c^{1/3}$ 时努力，否则偷懒。
 
 ## 4. 应用一：逆向选择 (Adverse Selection)
@@ -118,17 +118,23 @@ $$
 两名陪审员投票 $A$ (无罪) 或 $C$ (有罪)，若都投 $C$ 则定罪。被告有罪 ($G$) 的先验概率 $\mu_0 > 1/2$。正确判断收益为 1，错误为 0。
 - 若无私人信息，均衡为 $(A,A)$ 和 $(C,C)$。
 - 若每人收到关于被告是否有罪的私人信号 $s_i \in \{\theta_G, \theta_I\}$，精度 $p > 1/2$。
-- **单人决策**：观察 $\theta_G$ 时，后验概率 $P(G|\theta_G) = \frac{p\mu_0}{p\mu_0 + (1-p)(1-\mu_0)} > \mu_0$，故投 $C$。观察 $\theta_I$ 时，若信号精度高 ($p > \mu_0$)，后验概率使他认为无罪，故投 $A$。
+- **单人决策**：
+	- 观察 $\theta_G$ 时，后验概率 $P(G|\theta_G) = \frac{p\mu_0}{p\mu_0 + (1-p)(1-\mu_0)} > \mu_0$，故投 $C$。
+	- 观察 $\theta_I$ 时，若信号精度高 ($p > \mu_0$)，后验概率使他认为无罪，故投 $A$。
 - **双人博弈**：按自己的信号投票是 BNE 吗？
   假设对方按信号投票 ($c$ if $\theta_G$, $a$ if $\theta_I$)。
   若玩家 1 观察到 $\theta_I$：
-  若投 $A$，仅在被告确实无罪时得 1；若投 $C$，在 {有罪且对方观察 $\theta_G$} 或 {无罪且对方观察 $\theta_I$} 时得 1。
+  若投 $A$，仅在被告确实无罪时得 1；
+  若投 $C$，在 {有罪且对方观察 $\theta_G$} 或 {无罪且对方观察 $\theta_I$} 时得 1。
   计算后验概率可知，$P(G, s_2=\theta_G | s_1=\theta_I) > P(I, s_2=\theta_G | s_1=\theta_I)$ 且 $p > \mu_0$。这导致投 $C$ 的期望收益大于投 $A$。
   因此，按自己信号投票**不是** BNE（存在“信息级联”或从众倾向）。
+
+注：仔细写出这个条件概率然后严肃慢慢求解就会有答案。
 
 ## 6. 应用三：拍卖理论 (Auction Theory)
 
 ### 6.1 独立私人价值 (Independent Private Value, IPV) 环境
+
 假设：竞标者 $i$ 的估值 $\theta_i$ 是私人信息，独立同分布于 $[\underline{\theta}, \bar{\theta}]$，分布函数为 $F$，密度为 $f$。
 
 **※【例题】** 二价密封拍卖 (Second-price sealed-bid auction)：
@@ -144,6 +150,8 @@ $$
 **※【例题】** 一价密封拍卖 (First-price sealed-bid auction)：
 赢家支付自己的出价。假设对称严格递增策略 $s(\theta)$。
 期望收益：$F^{n-1}(\theta) \times (\theta - s(\theta))$。
+这里是认为大家都采用了 $s(\theta)$的策略，所以一旦大家的收益高于我，那么他们的出价也会高于我。反之亦然。
+$\Pi(\theta,x)=F^{n-1}(x)(\theta-s(x))$，$\frac{ \partial \Pi }{ \partial x }|_{x=\theta}=0$. 当我以我的真实的价值判断去作为报价时有最大收益得到一阶条件。
 一阶条件 (FOC)：$F^{n-1}(\theta)s'(\theta) + (n-1)f(\theta)F^{n-2}(\theta)s(\theta) = (n-1)\theta f(\theta)F^{n-2}(\theta)$。
 积分得对称 BNE：$s(\theta) = \theta - \frac{\int_{\underline{\theta}}^\theta F^{n-1}(x)dx}{F^{n-1}(\theta)}$。
 若 $F$ 为 $[0,1]$ 上的均匀分布，则 $s(\theta) = \frac{n-1}{n}\theta$。
@@ -160,6 +168,7 @@ $$
 **※【例题】** 赢家的诅咒 (Winner's Curse)：
 两名竞标者参与一价拍卖。拍品对两人的真实价值相同，为 $v = t_1 + t_2$，其中 $t_i \sim U[0,1]$ 是双方各自收到的私人信号。
 设对称递增策略为 $s(t_i)$。
-期望收益：$\int_0^{s^{-1}(b_i)} (t_i + t_j - b_i) dt_j$。
+期望收益：$\int_0^{s(t_i)} (t_i + t_j - s(t_i)) dt_j$。
+同样的，表达式实则为 $\Pi(t_{i},t)=\int_0^{s(t)} (t_i + t_j - s(t)) dt_j$，$\frac{ \partial \Pi }{ \partial t }|_{t=t_{i}}=0$. 
 解 FOC 并积分得对称 BNE：$s(t) = t$。
 **现象**：若竞标者估值为 $t_1$，其无条件期望价值为 $t_1 + E[t_2] = t_1 + 1/2$。但如果他赢了，说明对手信号 $t_2 < t_1$，此时他应该修正估值为 $t_1 + E[t_2|t_2 < t_1] = t_1 + t_1/2$。由于 $t_1 + t_1/2 < t_1 + 1/2$，**赢下拍卖是一件“坏消息”**，意味着自己高估了拍品价值。

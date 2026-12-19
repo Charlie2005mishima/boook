@@ -133,7 +133,6 @@ $\operatorname{ExKurt}(Y)=\operatorname{Kurt}(Y)-3$.
 解得：$E(\varepsilon_t^4)=\frac{3\alpha_0^2(1+\alpha_1)}{(1-\alpha_1)(1-3\alpha_1^2)}$.
 
 再除以无条件方差的平方，即得结论。
-
 因此，即使条件扰动 $v_t$ 服从正态分布，ARCH 误差的无条件分布也可以表现出高峰度。
 
 ### §2.7 ARCH 模型的优缺点

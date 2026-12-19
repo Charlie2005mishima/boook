@@ -1,4 +1,4 @@
-
+  
 > 要点：Laplace/Poisson 方程及边值问题；Euler–Lagrange 方程与 Dirichlet 原理；Green 恒等式、平均值性质和极值原理；Green 函数与镜像法；Poisson 公式、Harnack 定理、强极值原理及唯一性。
 >
 > #PDE #Laplace方程 #变分法 #Green函数 #调和函数
@@ -52,7 +52,8 @@ $u(P)=\dfrac mr,\, \mathbf F=\nabla u$ (1.9)
 $\partial_nu+\sigma u=g$，其中 $\sigma$ 为给定边界函数。
 
 **※【定义】** 外边值问题(exterior boundary-value problem)
-当求解区域为有界物体外的无界区域 $Q$ 时，称为外问题；通常还须在无穷远处附加条件。
+当求解区域为有界物体外的无界区域 $Q$ 时，称为外问题；
+通常还须在无穷远处附加条件。
 三维 Laplace 方程常考虑 $u(P)\to0\,(|P|\to\infty)$ (1.18)
 
 Dirichlet 外问题：$\Gamma$ 外部区域 $Q$ 内满足 Laplace 方程；在 $Q\cup\Gamma$ 上连续；衰减条件 $\lim_{ r \to \infty }u(x,y,z)=0$；给定 $u|_\Gamma=g$ (1.19)
@@ -155,10 +156,11 @@ Neumann 外问题：$\Gamma$ 外部区域 $Q$ 内满足 Laplace 方程；在 $Q\
 $u(P_0)=-\dfrac1{4\pi}\displaystyle\iint_\Gamma\left[u(P)\partial_n\left(\dfrac1{|P-P_0|}\right)-\dfrac1{|P-P_0|}\partial_nu(P)\right]dS_P$ (3.12)
 
 **证明** 
+$v=\frac{1}{r_{P_{0}P}}=((x-x_{0})^{2}+(y-y_{0})^{2}+(z-z_{0})^{2})^{-1/2}$.
+$\iiint_{\Omega\setminus B_{\varepsilon}}\left( u\triangle\left( \frac{1}{r} \right) -\frac{1}{r}\triangle u\right)dV=\iint_{\Gamma \cup \partial B_{\varepsilon}}\left[ u\frac{ \partial (1/r) }{ \partial n }-\frac{1}{r}\frac{ \partial u }{ \partial n } \right]dS$.
 在穿孔区域 $\Omega_\varepsilon=\Omega\setminus\overline{B_\varepsilon(P_0)}$ 对 $u$ 和 $v=1/r$ 应用 Green 第二恒等式。
-两者在该区域均调和，故体积分为零。内球面外法向指向球心，
-于是 $\partial_n(1/r)=1/\varepsilon^2\,\text{于 }\partial B_\varepsilon(P_0)$。
-
+两者在该区域均调和，故体积分为零。
+内球面外法向指向球心，于是 $\partial_n(1/r)=1/\varepsilon^2\,\text{于 }\partial B_\varepsilon(P_0)$。
 由球面积 $4\pi\varepsilon^2$ 和 $u$ 的连续性，$\displaystyle\int_{\partial B_\varepsilon}u\,\partial_n(1/r)\,dS\longrightarrow4\pi u(P_0)$ (3.10)
 同时 $\left|\int_{\partial B_\varepsilon}(1/r)\partial_nu\,dS\right|\le4\pi\varepsilon\sup|\nabla u|\to0$ (3.11)。令 $\varepsilon\to0$，移项得到 (3.12)。
 
@@ -175,6 +177,7 @@ $\displaystyle\iint_\Gamma\left[u\partial_n(1/r)-(1/r)\partial_nu\right]dS=\begi
 $u(P_0)=-\dfrac1{4\pi}\displaystyle\iint_\Gamma\left[u\partial_n(1/r)-(1/r)\partial_nu\right]dS-\dfrac1{4\pi}\iiint_\Omega\dfrac{f(P)}{|P-P_0|}\,dV_P$ (3.15)
 
 因此，若 $f$ 足够正则，$v(P_0)=-\dfrac1{4\pi}\displaystyle\iiint_\Omega\dfrac{f(P)}{|P-P_0|}\,dV_P$ (3.16) 是 $\Delta v=f$ 的一个特解。
+
 
 ### §3.3 基本性质
 
@@ -200,9 +203,7 @@ $u(P_0)=\dfrac1{4\pi a^2}\displaystyle\iint_{\partial B_a(P_0)}u(P)\,dS_P$ (3.18
 若 $\Omega$ 连通，$u$ 在 $\Omega$ 内调和且非恒定，则 $u$ 不可能在 $\Omega$ 内的点达到整个区域上的上确界或下确界。若 $\Omega$ 有界且 $u\in C(\overline\Omega)$，则最大值和最小值在边界上取得。
 
 **证明** 
-设 $u(P_0)=m=\sup_\Omega u$。任取 $\overline{B_r(P_0)}\subset\Omega$，
-由球面平均值公式，$m=\dfrac1{4\pi r^2}\displaystyle\int_{\partial B_r(P_0)}u\,dS$。
-
+设 $u(P_0)=m=\sup_\Omega u$。任取 $\overline{B_r(P_0)}\subset\Omega$，由球面平均值公式，$m=\dfrac1{4\pi r^2}\displaystyle\int_{\partial B_r(P_0)}u\,dS$。
 由于球面上 $u\le m$，平均值等于 $m$ 迫使每一点均为 $m$；
 对所有更小半径亦如此，因此 $u=m$ 在一整个小球上成立。
 再由连通区域内的有限重叠球链，将常值性质传播到任意点，得 $u\equiv m$，矛盾。
@@ -218,24 +219,21 @@ $u(P_0)=\dfrac1{4\pi a^2}\displaystyle\iint_{\partial B_a(P_0)}u(P)\,dS_P$ (3.18
 ### §3.5 Laplace 方程第一边值问题解的唯一性和稳定性
 
 **※【定理】** Dirichlet 内问题的唯一性与稳定性（定理 6.5）
+设 $\Omega$ 为有界区域，$u\in C^2(\Omega)\cap C(\overline\Omega)$ 满足 $\Delta u=0\, x\in\Omega,\, u|_{\partial\Omega}=g$ (3.23) 
+如果解存在，则唯一；对应两组边界数据 $g_1,g_2$ 的解 $u_1,u_2$ 满足 $\|u_1-u_2\|_{L^\infty(\overline\Omega)}\le\|g_1-g_2\|_{L^\infty(\partial\Omega)}$ (3.25)，即存在稳定依赖性。
 
-设 $\Omega$ 为有界区域，$u\in C^2(\Omega)\cap C(\overline\Omega)$ 满足
-
-$\Delta u=0\ \text{于 }\Omega,\, u|_{\partial\Omega}=g$ (3.23)
-
-如果解存在，则唯一；对应两组边界数据 $g_1,g_2$ 的解 $u_1,u_2$ 满足
-
-$\|u_1-u_2\|_{L^\infty(\overline\Omega)}\le\|g_1-g_2\|_{L^\infty(\partial\Omega)}$ (3.25)
-
-**证明** 两解差 $w=u_1-u_2$ 调和；相同边界数据给出 $w=0$ 于边界，极值原理推出 $w=0$。对不同边界数据，由极值原理用于 $w$ 与 $-w$，得 $\sup_\Omega|w|\le\sup_{\partial\Omega}|g_1-g_2|$，从而得到稳定性。
+**证明** 
+两解差 $w=u_1-u_2$ 调和；相同边界数据给出 $w=0$ 于边界，极值原理推出 $w=0$。
+对不同边界数据，由极值原理用于 $w$ 与 $-w$，得 $\sup_\Omega|w|\le\sup_{\partial\Omega}|g_1-g_2|$，从而得到稳定性。
 
 **※【定理】** 三维 Dirichlet 外问题的唯一性与稳定性（定理 6.6）
+设 $\Omega$ 是有界障碍物外的连通区域，$\Delta u=0,\,u|_{\partial\Omega}=g,\,u(P)\to0$（$|P|\to\infty$） (3.26)。
+如解存在，则唯一；两解之差满足与内问题相应的边界数据最大范数控制。
 
-设 $\Omega$ 是有界障碍物外的连通区域，$\Delta u=0$，$u|_{\partial\Omega}=g$，并满足 $u(P)\to0$（$|P|\to\infty$） (3.26)。如解存在，则唯一；两解之差满足与内问题相应的边界数据最大范数控制。
-
-**证明** 设 $w=u_1-u_2$，相同边值时 $w=0$ 于物体表面且 $w\to0$ 于无穷远。在半径 $R$ 的截断外区域应用极值原理：$\sup|w|$ 不超过物体表面的 $0$ 和外球面上的 $\sup|w|$。令 $R\to\infty$ 即得 $w=0$。对不同边值同理得到稳定性。
-
-图 6.4：使用外球面截断无界区域后应用极值原理。
+**证明** 
+设 $w=u_1-u_2$，相同边值时 $w=0$ 于物体表面且 $w\to0$ 于无穷远。
+在半径 $R$ 的截断外区域应用极值原理：$\sup|w|$ 不超过物体表面的 $0$ 和外球面上的 $\sup|w|$。
+令 $R\to\infty$ 即得 $w=0$。对不同边值同理得到稳定性。
 
 ## §4 Green 函数
 
@@ -244,40 +242,88 @@ $\|u_1-u_2\|_{L^\infty(\overline\Omega)}\le\|g_1-g_2\|_{L^\infty(\partial\Omega)
 对于三维 Dirichlet 问题 $\Delta u=0$ 于 $\Omega$、$u|_\Gamma=f$ (4.2)–(4.3)，基本积分公式 (3.12) 同时涉及未知的 $\partial_nu$，无法直接利用已知边值求解。引入 Green 函数以消去这一未知项。
 
 **※【定义】** Dirichlet Green 函数(Green function)
-
-固定 $P_0\in\Omega$，设 $g(P,P_0)$ 关于 $P$ 在 $\Omega$ 内调和，且
-
-$g(P,P_0)|_\Gamma=\dfrac1{4\pi|P-P_0|}$ (4.4)
-
-定义
-
-$G(P,P_0)=\dfrac1{4\pi|P-P_0|}-g(P,P_0)$ (4.6)
-
+固定 $P_0\in\Omega$，设 $g(P,P_0)$ 关于 $P$ 在 $\Omega$ 内调和，且 $g(P,P_0)|_\Gamma=\dfrac1{4\pi|P-P_0|}$ (4.4)
+定义 $G(P,P_0)=\dfrac1{4\pi|P-P_0|}-g(P,P_0)$ (4.6)
 于是 $G|_\Gamma=0$，且对 $P\ne P_0$ 有 $\Delta_PG=0$；在分布意义下满足 $-\Delta_PG(P,P_0)=\delta_{P_0}(P)$。
 
 **※【定理】** Green 函数的边界积分表示
-
 在 Green 函数存在且满足相应正则性的条件下，对调和函数 $u$，
-
 $u(P_0)=\displaystyle\iint_\Gamma\left[G(P,P_0)\partial_nu(P)-u(P)\partial_nG(P,P_0)\right]dS_P$ (4.5)
+从 $G|_\Gamma=0$ 得到 $u(P_0)=-\displaystyle\iint_\Gamma f(P)\partial_{n_P}G(P,P_0)\,dS_P$ (4.7)
 
-从 $G|_\Gamma=0$ 得到
-
-$u(P_0)=-\displaystyle\iint_\Gamma f(P)\partial_{n_P}G(P,P_0)\,dS_P$ (4.7)
-
-**证明** 设 $g$ 为上述调和修正项，则由 Green 第二恒等式 $\int_\Gamma(g\partial_nu-u\partial_ng)dS=0$。将该恒等式与 (3.12) 组合，并以 $G=(4\pi r)^{-1}-g$ 代入即得 (4.5)。边界上 $G=0$，故得 (4.7)。
+**证明** 
+设 $g$ 为上述调和修正项，则由 Green 第二恒等式 $\int_\Gamma(g\partial_nu-u\partial_ng)dS=0$。
+将该恒等式与 (3.12) 组合，并以 $G=(4\pi r)^{-1}-g$ 代入即得 (4.5)。边界上 $G=0$，故得 (4.7)。
 
 **※【性质】** Green 函数的基本性质（性质 6.1–6.5）
-
 对于三维有界连通、边界足够规则且 Dirichlet Green 函数存在的区域：
-
 1. **奇性：** 除 $P=P_0$ 外 $G$ 关于 $P$ 调和；当 $P\to P_0$ 时，其主奇性为 $1/(4\pi|P-P_0|)$（性质 6.1）。
 2. **边值：** $G(P,P_0)=0$，$P\in\Gamma$（性质 6.2）。
 3. **正性及上界：** $0<G(P,P_0)<1/(4\pi|P-P_0|)$，$P\in\Omega\setminus\{P_0\}$（性质 6.3）。
 4. **对称性：** $G(P_1,P_2)=G(P_2,P_1)$（性质 6.4）。
 5. **边界通量：** $\displaystyle\iint_\Gamma\partial_{n_P}G(P,P_0)\,dS_P=-1$（性质 6.5）。
 
-原文这些性质的证明留给读者，故这里只列结论。正性及上界依赖调和修正项的正性和极值原理；特别地，不能在没有边界正则性保证时直接使用边界法向积分。
+总之，我们其实是要求 $\begin{cases}-\triangle_{P}G(P,P_{0})=\delta_{P_{0}}P & P\in B_{R} \\  G(P,P_{0})=0 & P\in \partial B_{R}\end{cases}$.
+
+### §x 补充
+#### x.1 Green 函数的引入
+
+**1. Dirichlet 边值问题**
+设 $\Omega\subset\mathbb R^3$ 为有界区域，$\Gamma=\partial\Omega$，求解 $\begin{cases}\Delta u=0,&P\in\Omega,\\  u|_\Gamma=f.  \end{cases}$
+目标是仅利用已知边界数据 $f$，确定任意内点 $P_0\in\Omega$ 处的 $u(P_0)$。
+
+**2. 利用 Green 第二公式确定对 $G$ 的要求**
+Green 第二公式为 $\int_\Omega(u\Delta G-G\Delta u),dV  =\int_\Gamma(u\partial_nG-G\partial_nu),dS.$
+为了提取 $u(P_0)$，同时消去未知的边界导数 $\partial_nu$，要求
+$\begin{cases}  -\Delta_PG(P,P_0)=\delta_{P_0}(P),&P\in\Omega,\\  G(P,P_0)|_\Gamma=0.  \end{cases}$.
+其中第一个条件用于提取 $u(P_0)$，第二个条件用于消去 $\partial_nu$。
+由 Green 第二公式（严格推导需避开 $P_0$ 处的奇点）得到
+$u(P_0)=-\int_\Gamma f(P)\partial_{n_P}G(P,P_0),dS_P$.
+
+因此，**只要求出 Green 函数，就能将原 PDE 边值问题转化为积分问题。**
+
+**3. 利用基本解构造 Green 函数**
+
+三维 Laplace 算子的基本解为 $\Phi(P,P_0)=\frac1{4\pi|P-P_0|},$
+满足$-\Delta_P\Phi=\delta_{P_0},$ 但通常不满足 $\Phi|_\Gamma=0$。
+
+因此构造 $G(P,P_0)=\Phi(P,P_0)-g(P,P_0),$
+要求修正函数 $g$ 满足 $\begin{cases}\Delta_Pg=0,&P\in\Omega,\\g|_\Gamma=\Phi|_\Gamma.\end{cases}$
+这样既保留基本解的点源奇性，又满足零边界条件。
+
+#### x.2 镜像法：球上的 Green 函数
+
+**1. 构造的合理性**
+考虑球形区域 $\Omega=B_R(0)$，真实源点 $P_0\in B_R(0)$，记 $r_0=|P_0|\ne0$。
+因为 $\Delta_P\frac1{|P-P_1|}=0,\, P\ne P_1$, 
+所以只要将镜像点 $P_1$ 放在球外，函数 $g(P,P_0)=\frac{k}{4\pi|P-P_1|}$ 就自动满足 $\Delta_Pg=0$。
+
+剩余任务是确定 $P_1,k$，使其满足边界条件 $g(Q,P_0)=\Phi(Q,P_0),\, |Q|=R$.
+即 $|Q-P_1|=k|Q-P_0|,\,\forall Q\in\partial B_R$.
+
+**2. 确定镜像点及其强度**
+
+利用球面的对称性，设 $P_1=\lambda P_0$。
+
+由距离平方公式，
+$|Q-\lambda P_0|^2  =R^2-2\lambda Q\cdot P_0+\lambda^2r_0^2$,
+$k^2|Q-P_0|^2  =k^2(R^2-2Q\cdot P_0+r_0^2)$.
+
+由于等式对所有 $|Q|=R$ 成立，比较系数得到 $\lambda=k^2,\,(\lambda-1)(\lambda r_0^2-R^2)=0$.
+排除 $\lambda=1$，得到 $P_1=\frac{R^2}{r_0^2}P_0,\,k=\frac R{r_0}$.
+
+此时 $|P_1|=R^2/r_0>R$，镜像点确实位于球外。
+
+**3. 得到 Green 函数**
+
+由此构造 $G(P,P_0)=\frac1{4\pi}  \left(  \frac1{|P-P_0|}  -\frac R{r_0}\frac1{|P-P_1|}  \right)$.
+
+该函数满足：
+- $-\Delta_PG=\delta_{P_0}$：镜像源位于区域外，不引入新的内部奇点；
+- $G|_{\partial B_R}=0$：球面反演保证两项势在边界上完全抵消。
+由 Dirichlet 问题的唯一性，构造出的 $g$ 就是所需的调和修正函数。
+
+特别地，当 $P_0=0$ 时，取极限得到 $G(P,0)=\frac1{4\pi}(\frac1{|P|}-\frac1R)$。
 
 ### §4.2 镜像法
 
@@ -287,69 +333,49 @@ $u(P_0)=-\displaystyle\iint_\Gamma f(P)\partial_{n_P}G(P,P_0)\,dS_P$ (4.7)
 
 #### 一、球上的 Green 函数与 Poisson 公式
 
-设 $B_R=\{P\in\mathbb R^3:|P|<R\}$，固定源点 $P_0\in B_R\setminus\{0\}$，$r_0=|P_0|$。其关于球面的反演点(inversion point)为 $P_1=(R^2/r_0^2)P_0$，于是
+设 $B_R=\{P\in\mathbb R^3:|P|<R\}$，固定源点 $P_0\in B_R\setminus\{0\}$，$r_0=|P_0|$。
+其关于球面的反演点(inversion point)为 $P_1=(R^2/r_0^2)P_0$，于是 $|P_0||P_1|=R^2$ (4.9)
 
-$|P_0||P_1|=R^2$ (4.9)
-
-对任意 $Q\in\partial B_R$，相似三角形给出
-
-$|Q-P_1|=\dfrac R{r_0}|Q-P_0|$ (4.10)
-
-因此取镜像电荷强度 $-R/r_0$，得到 Green 函数
-
-$G(P,P_0)=\dfrac1{4\pi}\left(\dfrac1{|P-P_0|}-\dfrac R{r_0}\dfrac1{|P-P_1|}\right)$ (4.11)
+对任意 $Q\in\partial B_R$，相似三角形给出 $|Q-P_1|=\dfrac R{r_0}|Q-P_0|$ (4.10)
+因此取镜像电荷强度 $-R/r_0$，
+得到 Green 函数 $G(P,P_0)=\dfrac1{4\pi}\left(\dfrac1{|P-P_0|}-\dfrac R{r_0}\dfrac1{|P-P_1|}\right)$ (4.11)
 
 当 $P_0=0$ 时按极限理解，$G(P,0)=(4\pi)^{-1}(1/|P|-1/R)$。
 
-图 6.5：源点 $P_0$ 与球面反演点 $P_1$ 的位置关系。
+令 $u|_{\partial B_R}=f$ (4.12)。
+在 $P\in\partial B_R$ 上，记 $r_0=|P_0|$、$\cos\gamma=P\cdot P_0/(Rr_0)$（$r_0>0$），直接对 (4.11) 求外法向导数，得到 $\partial_{n_P}G(P,P_0)=-\dfrac1{4\pi R}\dfrac{R^2-r_0^2}{|P-P_0|^3}$。
 
-令 $u|_{\partial B_R}=f$ (4.12)。在 $P\in\partial B_R$ 上，记 $r_0=|P_0|$、$\cos\gamma=P\cdot P_0/(Rr_0)$（$r_0>0$），直接对 (4.11) 求外法向导数，得到
-
-$\partial_{n_P}G(P,P_0)=-\dfrac1{4\pi R}\dfrac{R^2-r_0^2}{|P-P_0|^3}$。
-
-由 (4.7) 导出球上的 Poisson 公式(Poisson formula)：
-
-$u(P_0)=\dfrac1{4\pi R}\displaystyle\iint_{\partial B_R}\dfrac{R^2-|P_0|^2}{|P-P_0|^3}f(P)\,dS_P$ (4.13)
+由 (4.7) 导出球上的 Poisson 公式：$u(P_0)=\dfrac1{4\pi R}\displaystyle\iint_{\partial B_R}\dfrac{R^2-|P_0|^2}{|P-P_0|^3}f(P)\,dS_P$ (4.13)
 
 若用球坐标 $P_0=(r_0,\theta_0,\varphi_0)$、$P=(R,\theta,\varphi)$，则
-
 $u(r_0,\theta_0,\varphi_0)=\dfrac R{4\pi}\displaystyle\int_0^\pi\int_0^{2\pi}\dfrac{(R^2-r_0^2)f(R,\theta,\varphi)\sin\theta}{(R^2+r_0^2-2Rr_0\cos\gamma)^{3/2}}\,d\varphi\,d\theta$ (4.14)
-
 其中 $\cos\gamma=\cos\theta\cos\theta_0+\sin\theta\sin\theta_0\cos(\varphi-\varphi_0)$。
 
 #### 二、半空间上的 Green 函数与 Poisson 公式
 
-在上半空间 $H=\{(x,y,z):z>0\}$，给定边值 $u(x,y,0)=f(x,y)$。固定 $P_0=(x_0,y_0,z_0)$，$z_0>0$，其关于平面 $z=0$ 的镜像点为 $P_0^*=(x_0,y_0,-z_0)$。Green 函数为
+在上半空间 $H=\{(x,y,z):z>0\}$，给定边值 $u(x,y,0)=f(x,y)$。
+固定 $P_0=(x_0,y_0,z_0)$，$z_0>0$，其关于平面 $z=0$ 的镜像点为 $P_0^*=(x_0,y_0,-z_0)$。
 
-$G(P,P_0)=\dfrac1{4\pi}\left(\dfrac1{|P-P_0|}-\dfrac1{|P-P_0^*|}\right)$ (4.15)
+Green 函数为 $G(P,P_0)=\dfrac1{4\pi}\left(\dfrac1{|P-P_0|}-\dfrac1{|P-P_0^*|}\right)$ (4.15)
 
-因为 $H$ 在 $z=0$ 的外法向为 $-\mathbf e_z$，故 $\partial_n=-\partial_z$。在足以使无穷远截断边界项消失的增长或衰减条件下，得到
-
+因为 $H$ 在 $z=0$ 的外法向为 $-\mathbf e_z$，故 $\partial_n=-\partial_z$。
+在足以使无穷远截断边界项消失的增长或衰减条件下，得到
 $u(x_0,y_0,z_0)=\dfrac{z_0}{2\pi}\displaystyle\iint_{\mathbb R^2}\dfrac{f(x,y)}{[(x-x_0)^2+(y-y_0)^2+z_0^2]^{3/2}}\,dx\,dy$ (4.16)
-
-原文对使用积分表示的一个充分条件是无穷远处 $u(P)=O(|P|^{-1})$、相应导数为 $O(|P|^{-2})$；对更广义的有界连续边值亦可通过 Poisson 核建立有界调和延拓，但需要另外证明，不能混作原文的同一个假设。
 
 #### 三、圆上的 Green 函数与 Poisson 公式
 
-考虑圆盘 $D_R=\{(x,y):x^2+y^2<R^2\}$ 上的二维问题
+考虑圆盘 $D_R=\{(x,y):x^2+y^2<R^2\}$ 上的二维问题 $\Delta u=0\quad x\in D_R,\, u|_{\partial D_R}=f(\theta)$ (4.17)–(4.18)
 
-$\Delta u=0\,\text{于 }D_R,\, u|_{\partial D_R}=f(\theta)$ (4.17)–(4.18)
-
-二维基本解为 $\Phi(P,P_0)=(2\pi)^{-1}\ln(1/|P-P_0|)$。若 $r_0=|P_0|>0$，令 $P_1=(R^2/r_0^2)P_0$，则 Green 函数为
-
+二维基本解为 $\Phi(P,P_0)=(2\pi)^{-1}\ln(1/|P-P_0|)$。
+若 $r_0=|P_0|>0$，令 $P_1=(R^2/r_0^2)P_0$，则 Green 函数为
 $G(P,P_0)=\dfrac1{2\pi}\left(\ln\dfrac1{|P-P_0|}-\ln\dfrac R{r_0|P-P_1|}\right)$。
 
-在圆周 $r=R$ 求外法向导数，得到
-
-$\partial_nG=-\dfrac1{2\pi R}\dfrac{R^2-r_0^2}{R^2+r_0^2-2Rr_0\cos(\theta-\theta_0)}$。
+在圆周 $r=R$ 求外法向导数，得到 $\partial_nG=-\dfrac1{2\pi R}\dfrac{R^2-r_0^2}{R^2+r_0^2-2Rr_0\cos(\theta-\theta_0)}$。
 
 因此圆盘上的 Poisson 公式为
-
 $u(r_0,\theta_0)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}\dfrac{(R^2-r_0^2)f(\theta)}{R^2+r_0^2-2Rr_0\cos(\theta-\theta_0)}\,d\theta$ (4.19)
 
 源点位于圆心时按极限理解，$u(0)=\frac1{2\pi}\int_0^{2\pi}f(\theta)d\theta$。
-
-图 6.6：圆内点 $P_0$ 与圆外反演点 $P_1$。
 
 ### §4.3 解的验证
 
@@ -373,7 +399,7 @@ $R^2-2Rr_0\cos\varphi+r_0^2\ge4Rr_0\sin^2(\delta/2)$，
 
 而分子 $R^2-r_0^2\to0$；故两段外侧积分均趋于零（对应原文 (4.22)、(4.23)）。因此 $u(r_0,\theta_0)\to f(\theta_*)$，完成验证。
 
-## §5 调和函数（续）
+## §5 调和函数
 
 **※【定理】** 调和函数的可去奇点定理(removable singularity theorem)（定理 6.7）
 

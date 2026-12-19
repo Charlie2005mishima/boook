@@ -238,6 +238,11 @@ $F(\eta)\geq F(\theta)+\nabla F(\theta)^T(\eta-\theta)$。
 设 $F:\mathbb R^d\to\mathbb R$ 二阶可微，则 $F$ 为凸函数，当且仅当对任意 $\theta\in\mathbb R^d$，有 $\nabla^2F(\theta)\succeq0$。
 其中 $\nabla^2F(\theta)$ 为海森矩阵(Hessian Matrix)$,\succeq0$ 表示半正定(Positive Semidefinite, PSD)。
 
+证明：
+$g(t)=F(x+t(y-x))$. 有 $g(0)=F(x),\,g(1)=F(y)$.
+泰勒展开 $g(1)=g(0)+g'(0)+\frac{1}{2}g''(\xi)$，
+即 $F(y)=F(x)+\nabla F(x)^\top(y-x)+\frac{1}{2}(y-x)^\top\nabla^{2} F(x+\xi(y-x))(y-x)$.
+
 **※【定理】** 詹森不等式(Jensen's Inequality)
 设随机向量 $X$ 与 $F(X)$ 的期望存在，且 $F$ 为凸函数，则 $F(\mathbb E[X])\leq\mathbb E[F(X)]$。
 
@@ -281,6 +286,9 @@ $F(\eta)\geq F(\theta) +\nabla F(\theta)^T(\eta-\theta) +\frac{\mu}{2}|\eta-\the
 **※【定理】** 强凸函数的二阶判别法
 设 $F:\mathbb R^d\to\mathbb R$ 二阶可微，则 $F$ 为 $\mu$-强凸函数，当且仅当
 $\nabla^2F(\theta)\succeq\mu I, \quad \forall\theta\in\mathbb R^d$.
+
+证明：
+$H(\theta)=F(\theta)-\frac{\mu}{2}|\theta|_{2}^{2}$ 是凸函数.
 
 **※【推论】** 凸函数加二次项得到强凸函数
 若 $F$ 为凸函数，则对任意 $\mu>0$，$G(\theta)=F(\theta)+\frac{\mu}{2}|\theta|_2^2$为 $\mu$-强凸函数。

@@ -24,7 +24,9 @@
 
 ### 2.3.3 Chernoff-Hoeffding不等式(Chernoff-Hoeffding Inequality)
 
-**※【定义】** Chernoff-Hoeffding不等式(Chernoff-Hoeffding Inequality)：考虑 $n$ 个独立同分布随机变量 $X_1, X_2, \ldots, X_n$，其中 $\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i$。假设已知每个 $X_i \in [b, t]$，$\Delta = t - b$。对于任意参数 $\varepsilon > 0$，$\mathbf{Pr}[|\bar{X} - \mathbf{E}[\bar{X}]| > \varepsilon] \leq 2 \exp(\frac{-2\varepsilon^2 n}{\Delta^2})$。PAC 界：$\delta = 2 \exp(-2\varepsilon^2 n / \Delta^2)$。
+**※【定义】** Chernoff-Hoeffding不等式(Chernoff-Hoeffding Inequality)：考虑 $n$ 个独立同分布随机变量 $X_1, X_2, \ldots, X_n$，其中 $\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i$。假设已知每个 $X_i \in [b, t]$，$\Delta = t - b$。
+对于任意参数 $\varepsilon > 0$，$\mathbf{Pr}[|\bar{X} - \mathbf{E}[\bar{X}]| > \varepsilon] \leq 2 \exp(\frac{-2\varepsilon^2 n}{\Delta^2})$。
+PAC 界：$\delta = 2 \exp(-2\varepsilon^2 n / \Delta^2)$。
 
 证明：
 令常数 $s > 0$，$P[\bar{X} - E[\bar{X}] \geq \varepsilon] = P(\exp(s(\bar{X} - E[\bar{X}]) \geq \exp(s\varepsilon)) \leq \frac{\mathbb{E}[\exp(s(\bar{X} - E[\bar{X}]))]}{\exp(s\varepsilon)}$。
@@ -142,3 +144,8 @@ PDF：$f(x) \to$ CDF：$F(x) = \int_{-\infty}^x f(t)dt$。
 展示 10 个项，权重从 $w(a_{10}) = 0.08$ 到 $w(a_1) = 1.80$。为清晰起见，按降序排列。然后每个项通过除以其不同的 $u_i \sim \mathrm{unif}(0,1]$ 得到优先级。要采样 $k = 4$ 个项，第 5 大优先级值 $\rho_4 = \tau = 1.10$（属于 $a_4$）用水平虚线标记。然后所有优先级高于 $\tau$ 的元素被赋予非零权重。最大权重元素 $a_1$ 保留其原始权重 $w(a_1) = w'(a_1) = 1.80$，因为它高于 $\tau$。其他保留元素权重低于 $\tau$，因此被赋予新权重 $w'(a_2) = w'(a_4) = w'(a_5) = \tau = 1.10$。其他元素隐式赋予新权重 0。
 注意 $W' = \sum_{i=1}^{10} w'(a_i) = 5.10$ 非常接近 $W = \sum_{i=1}^{10} w(a_i) = 5.09$。
 理解为何保留更多元素时新估计 $W'$ 不一定增加是有用的。本例中，若保留 $k = 5$ 个元素而非 $k = 4$，则 $\tau$ 变为 $\rho_7 = 0.69$，即第 6 大优先级。于是若干元素的新权重将从 1.10 降至 0.69。
+
+
+1. Let $X$ be a discrete random variable, with $X\in [-1,1]$ and $E[X]=0$. If $t\in[0,1]$, prove that $E[e^{tX}]\le 1+t^2Var[X]\le e^{t^2Var[X]}$.
+
+2. Let $X_1, \dots, X_n$ be discrete, identical and independent random variables with $E[X_i]=0$, $Var[X_i]=\sigma^2$ and $X_i\in[-1,1]$. Let $X=\sum_{i=1}^n X_i$. Prove that $P[|X|\ge \lambda \sigma]\le 2e^{-\lambda^2/(4n)}$ for any $0\le \lambda \le 2\sigma$.
