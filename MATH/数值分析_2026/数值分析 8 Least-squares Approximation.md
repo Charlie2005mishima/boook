@@ -15,6 +15,9 @@ $$\min_x\|b-Ax\|_2^2.$$
 由该内积诱导的范数为 $\|u\|_2:=\sqrt{\langle u,u\rangle}=\left(\int_a^b\rho(t)|u(t)|^2\,\mathrm dt\right)^{1/2}$ (8.2)
 因此 $\mathcal C[a,b]$ 也是赋范线性空间(normed vector space)。
 
+内积要求：正则性；线性性
+范数要求：正则性；三角不等式
+
 **※【定义 8.2】** 最小二乘逼近(least-squares approximation)：
 在 $\mathcal C[a,b]$ 中，采用 (8.2) 定义的范数求解最佳逼近问题，
 即给定函数 $f$ 和逼近空间 $V$，求 $\hat\varphi=\arg\min_{\varphi\in V}\|f-\varphi\|_2$
@@ -70,8 +73,9 @@ $=\begin{pmatrix}\langle u_1,u_1\rangle&\langle u_1,u_2\rangle&\cdots&\langle u_
 
 **※【性质】** Gram 矩阵的半正定性与正定性：
 按原文约定，内积对第一个变量线性，$G_{ij}=\langle u_i,u_j\rangle$。对任意列向量 $z\in\mathbb C^n$，
-$$z^*Gz=\left\|\sum_i\overline{z_i}u_i\right\|^2\geq0.$$
-故 $G$ 为 Hermitian 半正定矩阵，且 $G\succ0$ 当且仅当 $u_1,\ldots,u_n$ 线性无关。在实数域中，$z^\top Gz=\|\sum_i z_i u_i\|^2$，此时 Gram 矩阵为实对称正定矩阵（SPD）。这直接保证正规方程可唯一求解，也说明可以采用 Cholesky 分解。
+$$z^*Gz=\|\sum_i\overline{z_i}u_i\|^2\geq0$$
+故 $G$ 为 Hermitian 半正定矩阵，且 $G\succ0$ 当且仅当 $u_1,\ldots,u_n$ 线性无关。
+在实数域中，$z^\top Gz=\|\sum_i z_i u_i\|^2$，此时 Gram 矩阵为实对称正定矩阵（SPD）。这直接保证正规方程可唯一求解，也说明可以采用 Cholesky 分解。
 
 **※【定理 8.33】** 正规方程：
 设 $u_1,\ldots,u_n$ 线性无关，且 $\hat\varphi=\sum_{i=1}^n a_i u_i$ 为 $w$ 的最佳线性逼近。
@@ -90,17 +94,12 @@ $G(u_1,\ldots,u_n)^\top\mathbf a=\mathbf c$ (8.34) 其中 $\mathbf c=(\langle w,
 取基函数 $(1,x,x^2)$，权函数 $\rho=1$。首先构造 Gram 矩阵：
 $G=\begin{pmatrix}\langle1,1\rangle&\langle1,x\rangle&\langle1,x^2\rangle\\\langle x,1\rangle&\langle x,x\rangle&\langle x,x^2\rangle\\\langle x^2,1\rangle&\langle x^2,x\rangle&\langle x^2,x^2\rangle\end{pmatrix}$ $=\begin{pmatrix}2&0&\frac23\\0&\frac23&0\\\frac23&0&\frac25\end{pmatrix}$.
 
-然后计算右端向量：
-$\mathbf c=\begin{pmatrix}\langle e^x,1\rangle\\\langle e^x,x\rangle\\\langle e^x,x^2\rangle\end{pmatrix}=\begin{pmatrix}e-\frac1e\\\frac2e\\e-\frac5e\end{pmatrix}$.
-
-原文右端向量第二项写为 $2/3$，但直接积分可得 $\int_{-1}^1xe^x\,\mathrm dx=2/e$，且原文最终系数与 $2/e$ 一致，此处已修正。
-
+然后计算右端向量：$\mathbf c=\begin{pmatrix}\langle e^x,1\rangle\\\langle e^x,x\rangle\\\langle e^x,x^2\rangle\end{pmatrix}=\begin{pmatrix}e-\frac1e\\\frac2e\\e-\frac5e\end{pmatrix}$.
 求解正规方程
 $\begin{pmatrix}2&0&\frac23\\0&\frac23&0\\\frac23&0&\frac25\end{pmatrix}\begin{pmatrix}a_0\\a_1\\a_2\end{pmatrix}=\begin{pmatrix}e-\frac1e\\\frac2e\\e-\frac5e\end{pmatrix}$.
 
 得到 $a_0=\frac{3(11-e^2)}{4e}$, $a_1=\frac3e$, $a_2=\frac{15(e^2-7)}{4e}$.
 因此 $\hat\varphi(x)=\frac{3(11-e^2)}{4e}+\frac3e x+\frac{15(e^2-7)}{4e}x^2$.
-该结果与例题 8.27 中利用正交展开得到的二次最佳逼近多项式完全一致。
 
 **※【例题 8.35】** Hilbert 矩阵(Hilbert matrix)作为 Gram 矩阵：
 设 $f\in\mathcal C[0,1]$，利用多项式 $p(x)=\sum_{k=0}^n\alpha_kx^k$ 进行最小二乘逼近，取权函数 $\rho=1$。
@@ -257,7 +256,6 @@ $\begin{aligned}\langle v_{n+1},u_j^*\rangle&=\langle u_{n+1},u_j^*\rangle-\sum_
 因此 $\langle u_n^*,u_i\rangle=\sum_{k=1}^i\overline{b_{ik}}\langle u_n^*,u_k^*\rangle=0$.
 
 **※【例题 8.18】** 利用 Gram–Schmidt 正交化构造前三个标准正交 Legendre 多项式：
-
 取原始多项式序列 $u_1=1,\, u_2=x,\, u_3=x^2$,
 并定义内积 $\langle u,v\rangle=\int_{-1}^1u(x)v(x)\,\mathrm dx$.
 
@@ -289,7 +287,7 @@ $\|v_2\|^2=\int_{-1}^1x^2\,\mathrm dx=\frac23$, $u_2^*=\sqrt{\frac32}x$.
 
 **证明**
 利用内积对第一个变量的线性性及对第二个变量的共轭线性性，
-$\begin{aligned}\langle w_i,w_j\rangle&=\left\langle\sum_{k=1}^n a_{ik}u_k,\sum_{\ell=1}^n a_{j\ell}u_\ell\right\rangle\\&=\sum_{k=1}^n\sum_{\ell=1}^n a_{ik}\langle u_k,u_\ell\rangle\overline{a_{j\ell}}.\end{aligned}$
+$\begin{aligned}\langle w_i,w_j\rangle&=\left\langle\sum_{k=1}^n a_{ik}u_k,\sum_{\ell=1}^n a_{j\ell}u_\ell\right\rangle=\sum_{k=1}^n\sum_{\ell=1}^n a_{ik}\langle u_k,u_\ell\rangle\overline{a_{j\ell}}.\end{aligned}$
 
 写成矩阵形式即为 (8.28)。
 又因为 $\det A^H=\overline{\det A}$, 所以
@@ -302,14 +300,11 @@ $\begin{aligned}\det G(w_1,\ldots,w_n)&=\det A\cdot\det G(u_1,\ldots,u_n)\cdot\d
 - 右侧等号成立当且仅当 $u_1,\ldots,u_n$ 相互正交。
 
 **证明**
-
 第一步：证明线性相关时 Gram 行列式为零。
-若 $u_1,\ldots,u_n$ 线性相关，则存在不全为零的系数 $c_1,\ldots,c_n$，
-使得 $\sum_{i=1}^n c_i u_i=0$.
+若 $u_1,\ldots,u_n$ 线性相关，则存在不全为零的系数 $c_1,\ldots,c_n$，使得 $\sum_{i=1}^n c_i u_i=0$.
 
 取满足 $c_j\neq0$ 的下标 $j$，构造 $w_k=\begin{cases}\sum_{i=1}^n c_i u_i=0,&k=j,\\u_k,&k\neq j.\end{cases}$
 由于 $w_j=0$，Gram 矩阵的第 $j$ 行和第 $j$ 列均为零，故 $g(w_1,\ldots,w_n)=0$.
-
 设对应的线性变换矩阵为 $C$，即将单位矩阵的第 $j$ 行替换为 $(c_1,\ldots,c_n)$。
 
 按第 $j$ 行展开行列式可得 $\det C=c_j\neq0$.
@@ -328,8 +323,7 @@ $\begin{aligned}\det G(w_1,\ldots,w_n)&=\det A\cdot\det G(u_1,\ldots,u_n)\cdot\d
 若 $u_1,\ldots,u_n$ 相互正交，则 Gram 矩阵为对角矩阵，直接得到 $g(u_1,\ldots,u_n)=\prod_{k=1}^n\|u_k\|^2$ (8.32)
 反之，若上界等号成立，
 由于所有 $\|u_k\|>0$，可知原序列线性无关，且每一项均须满足 $\|v_k\|^2=\|u_k\|^2$ (8.33)
-因此 $\sum_{j=1}^{k-1}|\langle u_k,u_j^*\rangle|^2=0$,
-从而 $\langle u_k,u_j^*\rangle=0,\, j<k$.
+因此 $\sum_{j=1}^{k-1}|\langle u_k,u_j^*\rangle|^2=0$, 从而 $\langle u_k,u_j^*\rangle=0,\, j<k$.
 根据推论 8.16，$u_k$ 与所有 $u_1,\ldots,u_{k-1}$ 正交，故原序列相互正交。
 
 ### §8.3.3 正交多项式的构造与 Legendre 多项式
@@ -356,7 +350,7 @@ $\begin{aligned}\det G(w_1,\ldots,w_n)&=\det A\cdot\det G(u_1,\ldots,u_n)\cdot\d
 其中 Jacobi 多项式要求 $\alpha,\beta>-1$，Laguerre 多项式要求 $\alpha>-1$，以保证相应积分存在。
 注意：上述权函数确定的是正交关系。若要得到标准正交多项式，还需将各多项式除以其范数。
 
-**※【定理】** 首一正交多项式的存在唯一性（补充）：
+**※【定理】** 首一正交多项式的存在唯一性：
 若权函数诱导的内积在多项式空间上正定，且所有多项式的范数有限，则存在唯一的首一正交多项式序列 $p_0,p_1,\ldots$，其中 $\deg p_n=n$。
 
 **证明**
@@ -370,7 +364,7 @@ $$p_0=1,\qquad p_n=x^n-\sum_{k=0}^{n-1}\frac{\langle x^n,p_k\rangle}{\|p_k\|^2}p
 **※【定义】** Legendre 多项式：
 在 $[-1,1]$ 上取 $\rho=1$，通常的 Legendre 多项式由 Rodrigues 公式给出：
 $$P_n(x)=\frac{1}{2^nn!}\frac{\mathrm d^n}{\mathrm dx^n}(x^2-1)^n.$$
-其次数为 $n$，且 $P_n(1)=1$（对 $(x-1)^n(x+1)^n$ 使用 Leibniz 公式即可得到）。前三项为 $P_0=1$，$P_1=x$，$P_2=(3x^2-1)/2$。
+其次数为 $n$，且 $P_n(1)=1$。前三项为 $P_0=1$，$P_1=x$，$P_2=(3x^2-1)/2$。
 
 **※【性质】** Legendre 多项式的正交性：
 对任意 $q\in\mathbb P_{n-1}$，连续分部积分 $n$ 次。由于 $(x^2-1)^n$ 在两个端点均有 $n$ 重零点，所有边界项为零，故
@@ -394,7 +388,7 @@ $$\int_{-1}^1P_n(x)q(x)\,\mathrm dx=\frac{(-1)^n}{2^nn!}\int_{-1}^1(x^2-1)^n q^{
 由 $\phi_s(t)=t^s(t-1)^s$ 可知，$0$ 和 $1$ 均为 $\phi_s$ 的 $s$ 重零点，因此
 $\phi_s^{(k)}(0)=\phi_s^{(k)}(1)=0,\, k=0,1,\ldots,s-1$.
 利用分部积分，并注意所有边界项均为零，有
-$\begin{aligned}\int_0^1\widetilde P_s(t)Q(t)\,\mathrm dt&=\frac{s!}{(2s)!}\int_0^1\phi_s^{(s)}(t)Q(t)\,\mathrm dt\\&=-\frac{s!}{(2s)!}\int_0^1\phi_s^{(s-1)}(t)Q'(t)\,\mathrm dt\\&=(-1)^s\frac{s!}{(2s)!}\int_0^1\phi_s(t)Q^{(s)}(t)\,\mathrm dt=0.\end{aligned}$
+$\begin{aligned}\int_0^1\widetilde P_s(t)Q(t)\,\mathrm dt&=\frac{s!}{(2s)!}\int_0^1\phi_s^{(s)}(t)Q(t)\,\mathrm dt=-\frac{s!}{(2s)!}\int_0^1\phi_s^{(s-1)}(t)Q'(t)\,\mathrm dt\\&=(-1)^s\frac{s!}{(2s)!}\int_0^1\phi_s(t)Q^{(s)}(t)\,\mathrm dt=0.\end{aligned}$
 最后一步利用了 $\deg Q\leq s-1$，故 $Q^{(s)}(t)\equiv0$。
 
 两种区间的联系（补充）：$\widetilde P_n(t)=\frac{(n!)^2}{(2n)!}P_n(2t-1)$。这是将 $[-1,1]$ 线性映射到 $[0,1]$ 后再作首一归一化。
@@ -742,6 +736,8 @@ $A^+\mathbf y=\sum_{j=1}^r\frac1{\sigma_j}\langle\mathbf y,\mathbf v_j\rangle\ma
 当方程组无解时，它给出最小残差解；当方程组有多个解时，它给出最小范数解。
 更一般地，$A^+\mathbf b$ 是所有最小二乘解中唯一的最小二范数解。
 
+对矩阵 $A=V_{r}DU_{r}^\star$，有 $D=\operatorname{diag}\{ \sigma_{1},\dots,\sigma_{r} \}$, $V_{r}^\star V_{r}=U_{r}^\star U_{r}=I_{r}$.
+
 **※【定理 8.57】** Moore–Penrose 广义逆的基本性质：
 广义逆满足以下四个条件，亦称 Penrose 条件(Penrose conditions)：
 (PDI-1) $AA^+A=A$。
@@ -790,68 +786,26 @@ $\mathbf x_p=\begin{cases}0,&p=0,\\\sum_{j=1}^p\frac1{\sigma_j}\langle\hat{\math
 **※【定理 8.63】** 谱截断偏差原则的存在性与收敛性：
 设线性方程组 $A\mathbf x=\mathbf b$ 可解，其中 $A\in\mathbb C^{m\times n}$，且右端扰动满足 $\|\hat{\mathbf b}-\mathbf b\|_2\leq\epsilon\leq\|\hat{\mathbf b}\|_2$ (8.60)
 
-则存在最小整数 $p=p(\epsilon)\in\{0,\ldots,r\}$，使得
-
-$\|A\mathbf x_p-\hat{\mathbf b}\|_2\leq\epsilon$ (8.61)
-
-其中 $\mathbf x_p$ 由 (8.59) 定义。
-
-此外，当 $\epsilon\to0$ 时，有
-
-$\lim_{\epsilon\to0}\mathbf x_{p(\epsilon)}=A^+\mathbf b$ (8.62)
+则存在最小整数 $p=p(\epsilon)\in\{0,\ldots,r\}$，使得 $\|A\mathbf x_p-\hat{\mathbf b}\|_2\leq\epsilon$ (8.61) 其中 $\mathbf x_p$ 由 (8.59) 定义。
+此外，当 $\epsilon\to0$ 时，有 $\lim_{\epsilon\to0}\mathbf x_{p(\epsilon)}=A^+\mathbf b$ (8.62)
 
 **证明**
-
 第一步：证明满足偏差原则的截断阶数存在。
-
-定义
-
-$f(p)=\|A\mathbf x_p-\hat{\mathbf b}\|_2^2-\epsilon^2$.
-
-由奇异系统展开，
-
-$A\mathbf x_p=\sum_{j=1}^p\langle\hat{\mathbf b},\mathbf v_j\rangle\mathbf v_j$.
-
-因此
-
-$f(p)=\sum_{j=p+1}^m|\langle\hat{\mathbf b},\mathbf v_j\rangle|^2-\epsilon^2$ (8.63)
-
+定义 $f(p)=\|A\mathbf x_p-\hat{\mathbf b}\|_2^2-\epsilon^2$.
+由奇异系统展开，$A\mathbf x_p=\sum_{j=1}^p\langle\hat{\mathbf b},\mathbf v_j\rangle\mathbf v_j$.
+因此 $f(p)=\sum_{j=p+1}^m|\langle\hat{\mathbf b},\mathbf v_j\rangle|^2-\epsilon^2$ (8.63)
 该函数关于整数 $p$ 单调不增。
-
-当 $p=0$ 时，
-
-$f(0)=\|\hat{\mathbf b}\|_2^2-\epsilon^2\geq0$.
-
+当 $p=0$ 时，$f(0)=\|\hat{\mathbf b}\|_2^2-\epsilon^2\geq0$.
 当 $p=r$ 时，若 $r=m$，则 $f(r)=-\epsilon^2\leq0$。
-
-若 $r<m$，由于原方程组可解，$\mathbf b\in\operatorname{range}(A)$，故
-
-$\langle\mathbf b,\mathbf v_j\rangle=0,\, j=r+1,\ldots,m$.
-
-于是
-
-$\begin{aligned}f(r)&=\sum_{j=r+1}^m|\langle\hat{\mathbf b}-\mathbf b,\mathbf v_j\rangle|^2-\epsilon^2\\&\leq\|\hat{\mathbf b}-\mathbf b\|_2^2-\epsilon^2\\&\leq0.\end{aligned}$
-
+若 $r<m$，由于原方程组可解，$\mathbf b\in\operatorname{range}(A)$，故 $\langle\mathbf b,\mathbf v_j\rangle=0,\, j=r+1,\ldots,m$.
+于是 $\begin{aligned}f(r)&=\sum_{j=r+1}^m|\langle\hat{\mathbf b}-\mathbf b,\mathbf v_j\rangle|^2-\epsilon^2\leq\|\hat{\mathbf b}-\mathbf b\|_2^2-\epsilon^2\leq0.\end{aligned}$
 因此必存在满足 $f(p)\leq0$ 的最小整数 $p$。
 
 第二步：证明收敛性。
-
-由三角不等式，
-
-$\begin{aligned}\|A\mathbf x_p-\mathbf b\|_2&\leq\|A\mathbf x_p-\hat{\mathbf b}\|_2+\|\hat{\mathbf b}-\mathbf b\|_2\\&\leq2\epsilon.\end{aligned}$
-
-由于
-
-$\mathbf x_p\in\operatorname{span}\{\mathbf u_1,\ldots,\mathbf u_r\}$,
-
-且 $A^+A$ 在该子空间上为恒等映射，故
-
-$\mathbf x_p-A^+\mathbf b=A^+(A\mathbf x_p-\mathbf b)$.
-
-因此
-
-$\|\mathbf x_p-A^+\mathbf b\|_2\leq2\|A^+\|_2\epsilon\to0$.
-
+由三角不等式，$\begin{aligned}\|A\mathbf x_p-\mathbf b\|_2&\leq\|A\mathbf x_p-\hat{\mathbf b}\|_2+\|\hat{\mathbf b}-\mathbf b\|_2\leq2\epsilon.\end{aligned}$
+由于 $\mathbf x_p\in\operatorname{span}\{\mathbf u_1,\ldots,\mathbf u_r\}$,
+且 $A^+A$ 在该子空间上为恒等映射，故 $\mathbf x_p-A^+\mathbf b=A^+(A\mathbf x_p-\mathbf b)$.
+因此 $\|\mathbf x_p-A^+\mathbf b\|_2\leq2\|A^+\|_2\epsilon\to0$.
 故 $\mathbf x_p\to A^+\mathbf b$。
 
 ### §8.5.4 Tikhonov 正则化
@@ -859,162 +813,60 @@ $\|\mathbf x_p-A^+\mathbf b\|_2\leq2\|A^+\|_2\epsilon\to0$.
 谱截断直接舍弃小奇异值方向，Tikhonov 则通过连续滤波削弱这些方向。两者都以牺牲部分拟合精度换取稳定性。
 
 **※【定义 8.64】** Tikhonov 正则化：
-
-对于病态线性方程组
-
-$A\mathbf x=\mathbf b$,
-
-通过求解以下正则化方程组来近似原问题的解：
-
-$\alpha\mathbf x+A^*A\mathbf x=A^*\mathbf b$ (8.64)
-
-即
-
-$(\alpha I+A^*A)\mathbf x=A^*\mathbf b$,
-
-其中 $\alpha>0$ 称为正则化参数(regularization parameter)。
+对于病态线性方程组 $A\mathbf x=\mathbf b$, 通过求解以下正则化方程组来近似原问题的解：$\alpha\mathbf x+A^*A\mathbf x=A^*\mathbf b$ (8.64) 即 $(\alpha I+A^*A)\mathbf x=A^*\mathbf b$, 其中 $\alpha>0$ 称为正则化参数(regularization parameter)。
 
 **※【定理 8.65】** Tikhonov 正则化解的奇异系统表达式及收敛性：
-
 设 $A\in\mathbb C^{m\times n}$，$\operatorname{rank}(A)=r$。对于任意 $\mathbf b\in\mathbb C^m$ 和 $\alpha>0$，正则化方程 (8.64) 存在唯一解
-
-$\mathbf x_\alpha=\sum_{j=1}^r\frac{\sigma_j}{\alpha+\sigma_j^2}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$ (8.65)
-
-其中 $(\sigma_j,\mathbf u_j,\mathbf v_j)$ 为 $A$ 的奇异系统。
-
-此外，
-
-$\lim_{\alpha\to0^+}(\alpha I+A^*A)^{-1}A^*\mathbf b=A^+\mathbf b$ (8.66)
+$\mathbf x_\alpha=\sum_{j=1}^r\frac{\sigma_j}{\alpha+\sigma_j^2}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$ (8.65) 其中 $(\sigma_j,\mathbf u_j,\mathbf v_j)$ 为 $A$ 的奇异系统。
+此外，$\lim_{\alpha\to0^+}(\alpha I+A^*A)^{-1}A^*\mathbf b=A^+\mathbf b$ (8.66)
 
 **证明**
-
-记
-
-$B=\alpha I+A^*A$.
-
-对于任意非零向量 $\mathbf z$，有
-
-$\mathbf z^*B\mathbf z=\alpha\|\mathbf z\|_2^2+\|A\mathbf z\|_2^2>0$.
-
+记 $B=\alpha I+A^*A$. 对于任意非零向量 $\mathbf z$，有 $\mathbf z^*B\mathbf z=\alpha\|\mathbf z\|_2^2+\|A\mathbf z\|_2^2>0$.
 因此 $B$ 为 Hermitian 正定矩阵，从而非奇异，正则化方程存在唯一解。
-
-根据奇异系统的性质，
-
-$A^*A\mathbf u_j=\sigma_j^2\mathbf u_j$.
-
-于是
-
-$B\mathbf u_j=(\alpha+\sigma_j^2)\mathbf u_j,\, j=1,\ldots,r$.
-
-对于 $j>r$，有 $A\mathbf u_j=0$，因此
-
-$B\mathbf u_j=\alpha\mathbf u_j$.
-
-又因为
-
-$\langle A^*\mathbf b,\mathbf u_j\rangle=\langle\mathbf b,A\mathbf u_j\rangle$,
-
-当 $j>r$ 时该内积为零。
+根据奇异系统的性质，$A^*A\mathbf u_j=\sigma_j^2\mathbf u_j$. 于是 $B\mathbf u_j=(\alpha+\sigma_j^2)\mathbf u_j,\, j=1,\ldots,r$.
+对于 $j>r$，有 $A\mathbf u_j=0$，因此 $B\mathbf u_j=\alpha\mathbf u_j$.
+又因为 $\langle A^*\mathbf b,\mathbf u_j\rangle=\langle\mathbf b,A\mathbf u_j\rangle$, 当 $j>r$ 时该内积为零。
 
 因此
+$\begin{aligned}\mathbf x_\alpha&=B^{-1}A^*\mathbf b=\sum_{j=1}^r\frac1{\alpha+\sigma_j^2}\langle A^*\mathbf b,\mathbf u_j\rangle\mathbf u_j\\&=\sum_{j=1}^r\frac1{\alpha+\sigma_j^2}\langle\mathbf b,A\mathbf u_j\rangle\mathbf u_j=\sum_{j=1}^r\frac{\sigma_j}{\alpha+\sigma_j^2}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j.\end{aligned}$
 
-$\begin{aligned}\mathbf x_\alpha&=B^{-1}A^*\mathbf b\\&=\sum_{j=1}^r\frac1{\alpha+\sigma_j^2}\langle A^*\mathbf b,\mathbf u_j\rangle\mathbf u_j\\&=\sum_{j=1}^r\frac1{\alpha+\sigma_j^2}\langle\mathbf b,A\mathbf u_j\rangle\mathbf u_j\\&=\sum_{j=1}^r\frac{\sigma_j}{\alpha+\sigma_j^2}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j.\end{aligned}$
+当 $\alpha\to0^+$ 时，$\frac{\sigma_j}{\alpha+\sigma_j^2}\to\frac1{\sigma_j}$.
+因此 $\lim_{\alpha\to0^+}\mathbf x_\alpha=\sum_{j=1}^r\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j=A^+\mathbf b$.
 
-当 $\alpha\to0^+$ 时，
-
-$\frac{\sigma_j}{\alpha+\sigma_j^2}\to\frac1{\sigma_j}$.
-
-因此
-
-$\lim_{\alpha\to0^+}\mathbf x_\alpha=\sum_{j=1}^r\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j=A^+\mathbf b$.
-
-**※【性质】** Tikhonov 正则化的谱滤波机制（补充说明）：
-
-广义逆解为
-
-$\mathbf x^\oplus=\sum_{j=1}^r\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$.
-
-Tikhonov 正则化解可以改写为
-
-$\mathbf x_\alpha=\sum_{j=1}^r\frac{\sigma_j^2}{\alpha+\sigma_j^2}\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$.
-
-其中
-
-$g_\alpha(\sigma_j)=\frac{\sigma_j^2}{\alpha+\sigma_j^2}$
-
-称为滤波因子(filter factor)。
-
+**※【性质】** Tikhonov 正则化的谱滤波机制：
+广义逆解为 $\mathbf x^\oplus=\sum_{j=1}^r\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$.
+Tikhonov 正则化解可以改写为 $\mathbf x_\alpha=\sum_{j=1}^r\frac{\sigma_j^2}{\alpha+\sigma_j^2}\frac1{\sigma_j}\langle\mathbf b,\mathbf v_j\rangle\mathbf u_j$.
+其中 $g_\alpha(\sigma_j)=\frac{\sigma_j^2}{\alpha+\sigma_j^2}$ 称为滤波因子(filter factor)。
 当 $\sigma_j^2\gg\alpha$ 时，$g_\alpha(\sigma_j)\approx1$，相应分量基本保留。
-
 当 $\sigma_j^2\ll\alpha$ 时，$g_\alpha(\sigma_j)\approx0$，相应分量受到抑制。
-
 因此谱截断法直接删除小奇异值对应的分量，而 Tikhonov 正则化连续地衰减这些分量。
 
 **※【定理 8.66】** Tikhonov 正则化的最优化解释：
-
-对于任意 $\mathbf b\in\mathbb C^m$，Tikhonov 正则化方程
-
-$(\alpha I+A^*A)\mathbf x_\alpha=A^*\mathbf b$
-
-的唯一解，等价于以下优化问题的唯一极小点：
-
-$\mathbf x_\alpha=\arg\min_{\mathbf x\in\mathbb C^n}\left\{\|A\mathbf x-\mathbf b\|_2^2+\alpha\|\mathbf x\|_2^2\right\}$ (8.67)
-
+对于任意 $\mathbf b\in\mathbb C^m$，Tikhonov 正则化方程 $(\alpha I+A^*A)\mathbf x_\alpha=A^*\mathbf b$ 的唯一解，等价于以下优化问题的唯一极小点：$\mathbf x_\alpha=\arg\min_{\mathbf x\in\mathbb C^n}\left\{\|A\mathbf x-\mathbf b\|_2^2+\alpha\|\mathbf x\|_2^2\right\}$ (8.67)
 其中第一项为残差平方，第二项为正则化惩罚项。
 
 **证明**
-
-定义目标函数
-
-$J(\mathbf x)=\|A\mathbf x-\mathbf b\|_2^2+\alpha\|\mathbf x\|_2^2$,
-
-并令
-
-$\mathbf z_\alpha=\alpha\mathbf x_\alpha+A^*A\mathbf x_\alpha-A^*\mathbf b$.
-
+定义目标函数 $J(\mathbf x)=\|A\mathbf x-\mathbf b\|_2^2+\alpha\|\mathbf x\|_2^2$,
+并令 $\mathbf z_\alpha=\alpha\mathbf x_\alpha+A^*A\mathbf x_\alpha-A^*\mathbf b$.
 利用范数平方的展开公式，可得
-
-$\begin{aligned}J(\mathbf x)&=J(\mathbf x_\alpha)+2\operatorname{Re}\langle\mathbf x-\mathbf x_\alpha,\mathbf z_\alpha\rangle\\&\,+\|A(\mathbf x-\mathbf x_\alpha)\|_2^2+\alpha\|\mathbf x-\mathbf x_\alpha\|_2^2.\end{aligned}$ (8.68)
+$\begin{aligned}J(\mathbf x)&=J(\mathbf x_\alpha)+2\operatorname{Re}\langle\mathbf x-\mathbf x_\alpha,\mathbf z_\alpha\rangle\,+\|A(\mathbf x-\mathbf x_\alpha)\|_2^2+\alpha\|\mathbf x-\mathbf x_\alpha\|_2^2.\end{aligned}$ (8.68)
 
 首先，若 $\mathbf x_\alpha$ 为正则化方程的解，则 $\mathbf z_\alpha=0$，因此
-
 $J(\mathbf x)-J(\mathbf x_\alpha)=\|A(\mathbf x-\mathbf x_\alpha)\|_2^2+\alpha\|\mathbf x-\mathbf x_\alpha\|_2^2\geq0$.
 
-由于 $\alpha>0$，等号当且仅当 $\mathbf x=\mathbf x_\alpha$ 时成立。
-
-故 $\mathbf x_\alpha$ 为唯一极小点。
-
+由于 $\alpha>0$，等号当且仅当 $\mathbf x=\mathbf x_\alpha$ 时成立。故 $\mathbf x_\alpha$ 为唯一极小点。
 反之，假设 $\mathbf x_\alpha$ 为极小点，但 $\mathbf z_\alpha\neq0$。
 
-构造
-
-$\mathbf x=\mathbf x_\alpha-\epsilon\mathbf z_\alpha,\,\epsilon\in\mathbb R$.
-
-代入 (8.68)，得到
-
-$J(\mathbf x)=J(\mathbf x_\alpha)-2\epsilon a+\epsilon^2b$,
-
-其中
-$a=\|\mathbf z_\alpha\|_2^2>0$,
-$b=\|A\mathbf z_\alpha\|_2^2+\alpha\|\mathbf z_\alpha\|_2^2>0$.
-
-取 $\epsilon=a/b$，则
-
-$J(\mathbf x)=J(\mathbf x_\alpha)-\frac{a^2}{b}<J(\mathbf x_\alpha)$,
-
-与 $\mathbf x_\alpha$ 为极小点矛盾。
-
-因此 $\mathbf z_\alpha=0$，即
-
-$(\alpha I+A^*A)\mathbf x_\alpha=A^*\mathbf b$.
+构造 $\mathbf x=\mathbf x_\alpha-\epsilon\mathbf z_\alpha,\,\epsilon\in\mathbb R$. 代入 (8.68)，得到 $J(\mathbf x)=J(\mathbf x_\alpha)-2\epsilon a+\epsilon^2b$,
+其中 $a=\|\mathbf z_\alpha\|_2^2>0$, $b=\|A\mathbf z_\alpha\|_2^2+\alpha\|\mathbf z_\alpha\|_2^2>0$.
+取 $\epsilon=a/b$，则 $J(\mathbf x)=J(\mathbf x_\alpha)-\frac{a^2}{b}<J(\mathbf x_\alpha)$, 与 $\mathbf x_\alpha$ 为极小点矛盾。
+因此 $\mathbf z_\alpha=0$，即 $(\alpha I+A^*A)\mathbf x_\alpha=A^*\mathbf b$.
 
 **※【例题 8.67】** Tikhonov 正则化中的误差分解与参数选择：
 设原线性方程组的广义逆解为 $\mathbf x=A^+\mathbf b$. 实际观测到的右端项为 $\hat{\mathbf b}$，满足 $\|\hat{\mathbf b}-\mathbf b\|_2<\epsilon$.
 令 $B=\alpha I+A^*A$, 则基于扰动数据得到的正则化解满足 $B\mathbf x_\alpha=A^*\hat{\mathbf b}$.
 
-总误差可以分解为
-$\begin{aligned}\mathbf x_\alpha-\mathbf x&=B^{-1}A^*\hat{\mathbf b}-A^+\mathbf b\\&=B^{-1}A^*(\hat{\mathbf b}-\mathbf b)+(B^{-1}A^*\mathbf b-A^+\mathbf b).\end{aligned}$
-
+总误差可以分解为 $\begin{aligned}\mathbf x_\alpha-\mathbf x&=B^{-1}A^*\hat{\mathbf b}-A^+\mathbf b=B^{-1}A^*(\hat{\mathbf b}-\mathbf b)+(B^{-1}A^*\mathbf b-A^+\mathbf b).\end{aligned}$
 其中：
 - 第一项为数据误差(data error)，来源于右端项的扰动；
 - 第二项为正则化误差(regularization error)，来源于正则化对原问题的改变。
@@ -1047,7 +899,7 @@ $\begin{aligned}\mathbf x_\alpha-\mathbf x&=B^{-1}A^*\hat{\mathbf b}-A^+\mathbf 
 当 $\alpha\to0^+$ 时，$\lim_{\alpha\to0^+}f(\alpha)=\sum_{j=r+1}^m|\langle\hat{\mathbf b},\mathbf v_j\rangle|^2-\epsilon^2$.
 由于原方程组可解，$\langle\mathbf b,\mathbf v_j\rangle=0,\, j=r+1,\ldots,m$.
 故
-$\begin{aligned}\lim_{\alpha\to0^+}f(\alpha)&=\sum_{j=r+1}^m|\langle\hat{\mathbf b}-\mathbf b,\mathbf v_j\rangle|^2-\epsilon^2\\&\leq\|\hat{\mathbf b}-\mathbf b\|_2^2-\epsilon^2\\&\leq0.\end{aligned}$
+$\begin{aligned}\lim_{\alpha\to0^+}f(\alpha)=\sum_{j=r+1}^m|\langle\hat{\mathbf b}-\mathbf b,\mathbf v_j\rangle|^2-\epsilon^2\leq\|\hat{\mathbf b}-\mathbf b\|_2^2-\epsilon^2\leq0.\end{aligned}$
 
 结合补充的严格不等式条件，可得 $\lim_{\alpha\to0^+}f(\alpha)<0$.
 另一方面，$\lim_{\alpha\to+\infty}f(\alpha)=\|\hat{\mathbf b}\|_2^2-\epsilon^2>0$.

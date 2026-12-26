@@ -158,6 +158,7 @@ $u(P_0)=-\dfrac1{4\pi}\displaystyle\iint_\Gamma\left[u(P)\partial_n\left(\dfrac1
 **证明** 
 $v=\frac{1}{r_{P_{0}P}}=((x-x_{0})^{2}+(y-y_{0})^{2}+(z-z_{0})^{2})^{-1/2}$.
 $\iiint_{\Omega\setminus B_{\varepsilon}}\left( u\triangle\left( \frac{1}{r} \right) -\frac{1}{r}\triangle u\right)dV=\iint_{\Gamma \cup \partial B_{\varepsilon}}\left[ u\frac{ \partial (1/r) }{ \partial n }-\frac{1}{r}\frac{ \partial u }{ \partial n } \right]dS$.
+$0=\iiint_{\Omega\setminus B_{\varepsilon}}\left( u\triangle\left( \frac{1}{r} \right) -\frac{1}{r}\triangle u\right)dV=\iint_{\Gamma}\left[ u\frac{ \partial (1/r) }{ \partial n }-\frac{1}{r}\frac{ \partial u }{ \partial n } \right]dS+\iint_{\partial B_{\varepsilon}}\left[ u\frac{ \partial (1/r) }{ \partial n }-\frac{1}{r}\frac{ \partial u }{ \partial n } \right]dS$.
 在穿孔区域 $\Omega_\varepsilon=\Omega\setminus\overline{B_\varepsilon(P_0)}$ 对 $u$ 和 $v=1/r$ 应用 Green 第二恒等式。
 两者在该区域均调和，故体积分为零。
 内球面外法向指向球心，于是 $\partial_n(1/r)=1/\varepsilon^2\,\text{于 }\partial B_\varepsilon(P_0)$。
@@ -195,7 +196,8 @@ $u(P_0)=-\dfrac1{4\pi}\displaystyle\iint_\Gamma\left[u\partial_n(1/r)-(1/r)\part
 设 $u$ 在三维区域 $\Omega$ 内调和，且闭球 $\overline{B_a(P_0)}\subset\Omega$，则
 $u(P_0)=\dfrac1{4\pi a^2}\displaystyle\iint_{\partial B_a(P_0)}u(P)\,dS_P$ (3.18)
 
-**证明** 把 (3.12) 应用于 $B_a(P_0)$：在球面上 $r=a$，$\partial_n(1/r)=-1/a^2$；由 (3.17)，$\int_{\partial B_a}\partial_nu\,dS=0$，故 (3.12) 化为 (3.18)。若闭球与原区域边界相切但 $u$ 连续到该球面，可先对半径小于 $a$ 的球使用公式，再令半径趋向 $a$。
+**证明** 
+把$u(P_0)=-\dfrac1{4\pi}\displaystyle\iint_\Gamma[u(P)\partial_n\left(\dfrac1{|P-P_0|}\right)-\dfrac1{|P-P_0|}\partial_nu(P)]dS_P$  (3.12) 应用于 $B_a(P_0)$：在球面上 $r=a$，$\partial_n(1/r)=-1/a^2$；由 (3.17)，$\int_{\partial B_a}\partial_nu\,dS=0$，故 (3.12) 化为 (3.18)。若闭球与原区域边界相切但 $u$ 连续到该球面，可先对半径小于 $a$ 的球使用公式，再令半径趋向 $a$。
 
 ### §3.4 极值原理
 
@@ -328,7 +330,6 @@ $k^2|Q-P_0|^2  =k^2(R^2-2Q\cdot P_0+r_0^2)$.
 ### §4.2 镜像法
 
 **※【定义】** 镜像法(method of images)
-
 利用边界的对称性，在求解区域外设置虚拟源，使其势与真实源的势在 Dirichlet 边界上相互抵消，从而直接构造 Green 函数。
 
 #### 一、球上的 Green 函数与 Poisson 公式
@@ -380,165 +381,148 @@ $u(r_0,\theta_0)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}\dfrac{(R^2-r_0^2)f(\the
 ### §4.3 解的验证
 
 **※【定理】** 圆盘 Poisson 公式满足 Dirichlet 问题
-
 若 $f$ 是圆周上的连续 $2\pi$-周期函数，则 (4.19) 定义的 $u$ 在圆盘内调和，并且连续延拓到边界时满足 $u(R,\theta)=f(\theta)$。
 
-**证明** 对每个固定的边界角 $\theta$，Poisson 核关于内部点 $(r_0,\theta_0)$ 调和；在圆盘任意紧子集上一致光滑，因此可将 Laplace 算子移入积分，得到 $\Delta u=0$。
+**证明** 
+对每个固定的边界角 $\theta$，Poisson 核关于内部点 $(r_0,\theta_0)$ 调和；在圆盘任意紧子集上一致光滑，因此可将 Laplace 算子移入积分，得到 $\Delta u=0$。
 
-为证边值，令 $\varphi=\theta-\theta_0$，并记
-
-$K_{r_0}(\varphi)=\dfrac{R^2-r_0^2}{R^2-2Rr_0\cos\varphi+r_0^2}\ge0$。
-
+为证边值，令 $\varphi=\theta-\theta_0$，并记 $K_{r_0}(\varphi)=\dfrac{R^2-r_0^2}{R^2-2Rr_0\cos\varphi+r_0^2}\ge0$。
 利用核的归一化性质 $\frac1{2\pi}\int_{-\pi}^\pi K_{r_0}(\varphi)d\varphi=1$，可将误差写为
-
 $u(r_0,\theta_0)-f(\theta_*)=\dfrac1{2\pi}\displaystyle\int_{-\pi}^\pi K_{r_0}(\varphi)[f(\varphi+\theta_0)-f(\theta_*)]\,d\varphi$ (4.21)
+其中 $(r_0,\theta_0)\to(R,\theta_*)$。
 
-其中 $(r_0,\theta_0)\to(R,\theta_*)$。任取 $\varepsilon>0$，由 $f$ 的一致连续性，选 $\delta>0$ 使得 $|\varphi|<\delta$、$\theta_0$ 接近 $\theta_*$ 时，括号绝对值小于 $\varepsilon/2$。内段 $|\varphi|<\delta$ 的积分误差因核非负、总积分为 $1$ 而不超过 $\varepsilon/2$。外段 $\delta\le|\varphi|\le\pi$ 上，
-
-$R^2-2Rr_0\cos\varphi+r_0^2\ge4Rr_0\sin^2(\delta/2)$，
-
-而分子 $R^2-r_0^2\to0$；故两段外侧积分均趋于零（对应原文 (4.22)、(4.23)）。因此 $u(r_0,\theta_0)\to f(\theta_*)$，完成验证。
+任取 $\varepsilon>0$，由 $f$ 的一致连续性，选 $\delta>0$ 使得 $|\varphi|<\delta$、$\theta_0$ 接近 $\theta_*$ 时，括号绝对值小于 $\varepsilon/2$。
+内段 $|\varphi|<\delta$ 的积分误差因核非负、总积分为 $1$ 而不超过 $\varepsilon/2$。
+外段 $\delta\le|\varphi|\le\pi$ 上，$R^2-2Rr_0\cos\varphi+r_0^2\ge4Rr_0\sin^2(\delta/2)$，而分子 $R^2-r_0^2\to0$；故两段外侧积分均趋于零。
+因此 $u(r_0,\theta_0)\to f(\theta_*)$，完成验证。
 
 ## §5 调和函数
 
 **※【定理】** 调和函数的可去奇点定理(removable singularity theorem)（定理 6.7）
-
-设 $u$ 在三维点 $Q$ 的某邻域内除 $Q$ 外调和，且
-
-$\lim_{P\to Q}|P-Q|u(P)=0$ (5.1)
-
+设 $u$ 在三维点 $Q$ 的某邻域内除 $Q$ 外调和，且 $\lim_{P\to Q}|P-Q|u(P)=0$ (5.1)
 则可在 $Q$ 处重新定义 $u(Q)$，使其在整个邻域中调和。
 
-**证明** 取 $\overline{B_R(Q)}$ 包含于该邻域，以 $u|_{\partial B_R}$ 为边界数据，利用球的 Poisson 公式构造调和函数 $\widetilde u$。令 $v=u-\widetilde u$，则 $v=0$ 于 $\partial B_R$，且 $|P-Q|v(P)\to0$ (5.2)。对任意 $\varepsilon>0$ 构造
+**证明** 
+取 $\overline{B_R(Q)}$ 包含于该邻域，以 $u|_{\partial B_R}$ 为边界数据，利用球的 Poisson 公式构造调和函数 $\widetilde u$。
+令 $v=u-\widetilde u$，则 $v=0$ 于 $\partial B_R$，且 $|P-Q|v(P)\to0$ (5.2)。
 
-$v_\varepsilon(P)=\varepsilon\left(\dfrac1{|P-Q|}-\dfrac1R\right)$ (5.4)
+对任意 $\varepsilon>0$ 构造 $v_\varepsilon(P)=\varepsilon\left(\dfrac1{|P-Q|}-\dfrac1R\right)$ (5.4)
 
-它在穿孔球内调和，外球面上为零。由 $r|v|\to0$，可选足够小的 $\delta$，使得在内球面 $\partial B_\delta$ 上 $|v|\le v_\varepsilon$；在外球面亦成立。对球壳应用极值原理于 $v-v_\varepsilon$ 和 $-v-v_\varepsilon$，得到
+它在穿孔球内调和，外球面上为零。
+由 $r|v|\to0$，可选足够小的 $\delta$，使得在内球面 $\partial B_\delta$ 上 $|v|\le v_\varepsilon$；在外球面亦成立。
 
-$|v(P)|\le v_\varepsilon(P)$ (5.5)
+![[Pasted image 20261223135546.png|300]]
 
+对球壳应用极值原理于 $v-v_\varepsilon$ 和 $-v-v_\varepsilon$，得到 $|v(P)|\le v_\varepsilon(P)$ (5.5)
 对固定 $P\ne Q$ 令 $\varepsilon\to0$，得 $v(P)=0$。于是 $u=\widetilde u$ 于穿孔球，令 $u(Q)=\widetilde u(Q)$ 即可。
 
-图 6.7：小球与大球之间的球壳及比较函数。
 
 **※【定理】** 调和函数的解析性(analyticity)（定理 6.8）
-
 若 $u$ 在 $\Omega$ 内调和，则 $u$ 关于所有空间变量在 $\Omega$ 内是实解析函数(real-analytic function)。
+（在 $\Omega$ 中是关于对所有变量的解析函数）
 
-**证明** 任取 $P_*\in\Omega$，以它为中心取闭球 $\overline{B_R(P_*)}\subset\Omega$。由球 Poisson 公式，内部点 $P_0$ 处
-
-$u(P_0)=\dfrac1{4\pi R}\displaystyle\int_{\partial B_R(P_*)}\dfrac{R^2-|P_0-P_*|^2}{|P-P_0|^3}u(P)\,dS_P$ (5.6)
-
-平移令 $P_*=0$。当 $P_0$ 在原点充分小的邻域时，分母 $|P-P_0|^{-3}$ 可通过二项式级数展开为 $P_0$ 坐标的幂级数；在该邻域内对所有 $P\in\partial B_R$ 一致收敛。故可以逐项积分，得到 $u(P_0)$ 在 $P_0=0$ 处的收敛幂级数。由于中心任意，$u$ 在 $\Omega$ 内实解析。
+**证明** 
+任取 $P_*\in\Omega$，以它为中心取闭球 $\overline{B_R(P_*)}\subset\Omega$。
+由球 Poisson 公式，内部点 $P_0$ 处 $u(P_0)=\dfrac1{4\pi R}\displaystyle\int_{\partial B_R(P_*)}\dfrac{R^2-|P_0-P_*|^2}{|P-P_0|^3}u(P)\,dS_P$ (5.6)
+平移令 $P_*=0$。
+当 $P_0$ 在原点充分小的邻域时，分母 $|P-P_0|^{-3}$ 可通过二项式级数展开为 $P_0$ 坐标的幂级数；
+在该邻域内对所有 $P\in\partial B_R$ 一致收敛。
+故可以逐项积分，得到 $u(P_0)$ 在 $P_0=0$ 处的收敛幂级数。
+由于中心任意，$u$ 在 $\Omega$ 内实解析。
 
 **※【定理】** Harnack 第一定理(Harnack's first theorem)：调和函数序列的一致收敛（定理 6.9）
+设 $\Omega$ 为有界区域，每个 $u_k$ 在 $\Omega$ 内调和且在 $\overline\Omega$ 上连续。
+如果 $u_k|_{\partial\Omega}$ 在边界上一致收敛，则 $u_k$ 在 $\overline\Omega$ 上一致收敛，并且极限函数在 $\Omega$ 内调和。
 
-设 $\Omega$ 为有界区域，每个 $u_k$ 在 $\Omega$ 内调和且在 $\overline\Omega$ 上连续。如果 $u_k|_{\partial\Omega}$ 在边界上一致收敛，则 $u_k$ 在 $\overline\Omega$ 上一致收敛，并且极限函数在 $\Omega$ 内调和。
+**证明** 
+对 $u_n-u_m$ 应用极值原理：$\displaystyle\sup_{\overline\Omega}|u_n-u_m|\le\sup_{\partial\Omega}|u_n-u_m|$。
+边界一致收敛使右边趋于零，故 $\{u_k\}$ 在闭包上一致 Cauchy，极限为连续函数 $u$。
+任取闭球 $\overline B\subset\Omega$，每个 $u_k$ 在球内由 Poisson 公式表示；
+利用边界上一致收敛，可以在 Poisson 积分中取极限，得到 $u$ 同样由 Poisson 核表示，所以 $u$ 在球内调和。
+球任意，故极限 $u$ 在整个 $\Omega$ 内调和。
 
-**证明** 对 $u_n-u_m$ 应用极值原理：
+**※【性质】** Harnack 不等式(Harnack inequality)(5.11)
+设 $u\ge0$ 在三维球 $B_R(P)$ 内调和，$Q\in B_R(P)$ 且 $r=|Q-P|<R$，
+则 $\dfrac{R(R-r)}{(R+r)^2}u(P)\le u(Q)\le\dfrac{R(R+r)}{(R-r)^2}u(P)$ (5.11)
 
-$\displaystyle\sup_{\overline\Omega}|u_n-u_m|\le\sup_{\partial\Omega}|u_n-u_m|$。
-
-边界一致收敛使右边趋于零，故 $\{u_k\}$ 在闭包上一致 Cauchy，极限为连续函数 $u$。任取闭球 $\overline B\subset\Omega$，每个 $u_k$ 在球内由 Poisson 公式表示；利用边界上一致收敛，可以在 Poisson 积分中取极限，得到 $u$ 同样由 Poisson 核表示，所以 $u$ 在球内调和。球任意，故极限 $u$ 在整个 $\Omega$ 内调和。
-
-**※【性质】** Harnack 不等式(Harnack inequality)（原文 (5.11)）
-
-设 $u\ge0$ 在三维球 $B_R(P)$ 内调和，$Q\in B_R(P)$ 且 $r=|Q-P|<R$，则
-
-$\dfrac{R(R-r)}{(R+r)^2}u(P)\le u(Q)\le\dfrac{R(R+r)}{(R-r)^2}u(P)$ (5.11)
-
-**推导依据** 球 Poisson 核中的距离满足 $R-r\le|Q-M|\le R+r$，因此
-
-$\dfrac{R^2-r^2}{(R+r)^3}\le\dfrac{R^2-r^2}{|Q-M|^3}\le\dfrac{R^2-r^2}{(R-r)^3}$。
+**推导依据** 
+球 Poisson 核中的距离满足 $R-r\le|Q-M|\le R+r$，
+因此 $\dfrac{R^2-r^2}{(R+r)^3}\le\dfrac{R^2-r^2}{|Q-M|^3}\le\dfrac{R^2-r^2}{(R-r)^3}$。
 
 对非负的 $u(M)$ 积分，并以平均值公式 $\int_{\partial B_R}u\,dS=4\pi R^2u(P)$ 代入，即得 (5.11)。
 
 **※【定理】** Harnack 第二定理(Harnack's second theorem)：单调调和函数列（定理 6.10）
+设 $\Omega$ 为连通区域，$\{u_k\}$ 是在 $\Omega$ 上单调不减的调和函数序列。
+若该序列在 $\Omega$ 某一点 $P$ 处收敛到有限值，则它在整个 $\Omega$ 上收敛于调和函数 $u$，且在 $\Omega$ 的每个紧子集上一致收敛。
 
-设 $\Omega$ 为连通区域，$\{u_k\}$ 是在 $\Omega$ 上单调不减的调和函数序列。若该序列在 $\Omega$ 某一点 $P$ 处收敛到有限值，则它在整个 $\Omega$ 上收敛于调和函数 $u$，且在 $\Omega$ 的每个紧子集上一致收敛。
+**证明** 
+记 $v_k=u_k-u_{k-1}\ge0$（$k\ge2$），仍为调和函数。
+取 $\overline{B_R(P)}\subset\Omega$，由 (5.11)，当 $Q\in\overline{B_{R/2}(P)}$ 时有统一常数 $C_R$，使 $0\le v_k(Q)\le C_Rv_k(P)$。
+于是对 $n>m$，$0\le u_n(Q)-u_m(Q)=\displaystyle\sum_{k=m+1}^nv_k(Q)\le C_R[u_n(P)-u_m(P)]$。
 
-**证明** 记 $v_k=u_k-u_{k-1}\ge0$（$k\ge2$），仍为调和函数。取 $\overline{B_R(P)}\subset\Omega$，由 (5.11)，当 $Q\in\overline{B_{R/2}(P)}$ 时有统一常数 $C_R$，使 $0\le v_k(Q)\le C_Rv_k(P)$。于是对 $n>m$，
-
-$0\le u_n(Q)-u_m(Q)=\displaystyle\sum_{k=m+1}^nv_k(Q)\le C_R[u_n(P)-u_m(P)]$。
-
-因 $u_k(P)$ 收敛，右端一致趋零，故 $u_k$ 在 $\overline{B_{R/2}(P)}$ 一致收敛。由 Harnack 第一定理的局部版本，其极限调和。利用连通区域内的有限重叠球链，将这一结论传到任意点；再通过紧集的有限球覆盖得到局部一致收敛。原文在此处写 $|u_k(Q)|$ 的一致收敛，应理解为序列 $u_k(Q)$ 的一致收敛，而非绝对值序列。
+因 $u_k(P)$ 收敛，右端一致趋零，故 $u_k$ 在 $\overline{B_{R/2}(P)}$ 一致收敛。
+由 Harnack 第一定理的局部版本，其极限调和。
+利用连通区域内的有限重叠球链，将这一结论传到任意点；再通过紧集的有限球覆盖得到局部一致收敛。
+原文在此处写 $|u_k(Q)|$ 的一致收敛，应理解为序列 $u_k(Q)$ 的一致收敛，而非绝对值序列。
 
 **※【定理】** 正调和函数的紧集上下界比较（定理 6.11）
+设 $u\ge0$ 在连通区域 $\Omega$ 内调和。对任意非空紧集 $K\Subset\Omega$，
+存在仅依赖 $K$ 与 $\Omega$ 的常数 $C>0$，使 $\max_Ku\le C\min_Ku$ (5.13)
 
-设 $u\ge0$ 在连通区域 $\Omega$ 内调和。对任意非空紧集 $K\Subset\Omega$，存在仅依赖 $K$ 与 $\Omega$ 的常数 $C>0$，使
+**证明** 
+设 $d=\operatorname{dist}(K,\partial\Omega)>0$（无界或无边界情形可改为选定有限的局部半径）。
+在任意包含于 $\Omega$ 的球 $B_R(P)$ 上，若 $|Q-P|\le R/2$，由 (5.11)，$\dfrac29u(P)\le u(Q)\le6u(P)$ (5.14)
 
-$\max_Ku\le C\min_Ku$ (5.13)
-
-**证明** 设 $d=\operatorname{dist}(K,\partial\Omega)>0$（无界或无边界情形可改为选定有限的局部半径）。在任意包含于 $\Omega$ 的球 $B_R(P)$ 上，若 $|Q-P|\le R/2$，由 (5.11)，
-
-$\dfrac29u(P)\le u(Q)\le6u(P)$ (5.14)
-
-从而同一半径 $R/2$ 子球内任意两点的函数值之比至多为 $27$ (5.15)。由于 $\Omega$ 连通，任意连接 $K$ 上两点的路径可通过有限条重叠小球链连接；将局部比较沿链相乘，得到 $u(X)\le Cu(Y)$。对 $X$ 为最大值点、$Y$ 为最小值点即得结论。原文简单写为 $C=27^m$，严格证明还需确保相关覆盖球之间可以组成相交的连接链，不能只根据“有限覆盖”直接推出。
+从而同一半径 $R/2$ 子球内任意两点的函数值之比至多为 $27$ (5.15)。由于 $\Omega$ 连通，任意连接 $K$ 上两点的路径可通过有限条重叠小球链连接；将局部比较沿链相乘，得到 $u(X)\le Cu(Y)$。对 $X$ 为最大值点、$Y$ 为最小值点即得结论。
+原文简单写为 $C=27^m$，严格证明还需确保相关覆盖球之间可以组成相交的连接链，不能只根据“有限覆盖”直接推出。
 
 ## §6 强极值原理
 
 ### §6.1 强极值原理
 
-**※【定理】** 边界点强极值原理（Hopf 边界点引理(Hopf boundary point lemma)的球域形式，定理 6.12）
+**※【定理6.12】** 边界点强极值原理 (Hopf 边界点引理的球域形式)
+设 $u\in C(\overline{B_R})\cap C^2(B_R)$ 在开球中调和，
+$P_0\in\partial B_R$，且每个球内点 $P$ 均满足 $u(P)>u(P_0)$ (6.1)。
+若在 $P_0$ 处沿一个与内法向成锐角的方向 $\gamma$ 的单侧方向导数存在，则 $\partial_\gamma u(P_0)>0$ (6.2)
 
-设 $u\in C(\overline{B_R})\cap C^2(B_R)$ 在开球中调和，$P_0\in\partial B_R$，且每个球内点 $P$ 均满足 $u(P)>u(P_0)$ (6.1)。若在 $P_0$ 处沿一个与内法向成锐角的方向 $\gamma$ 的单侧方向导数存在，则
-
-$\partial_\gamma u(P_0)>0$ (6.2)
-
-**证明** 令球心为原点，构造障碍函数(barrier function)
-
-$v(P)=e^{-a|P|^2}-e^{-aR^2},\, a>6/R^2$ (6.3)
-
-在球壳 $A=\{R/2<|P|<R\}$ 内，
-
-$\Delta v=(-6a+4a^2|P|^2)e^{-a|P|^2}>0$。
-
-球面 $|P|=R$ 上 $v=0$，且 $v$ 沿任何向内并与内法向成锐角的方向有正方向导数。取充分小的 $\varepsilon>0$，令
-
-$w=u-u(P_0)-\varepsilon v$ (6.5)
-
-由于球内 $u>u(P_0)$，内球面 $|P|=R/2$ 上可使 $w>0$；外球面上 $w=u-u(P_0)\ge0$。又 $\Delta w=-\varepsilon\Delta v<0$，故由极小值原理 $w\ge0$ 于球壳。特别在 $P_0$ 有 $w(P_0)=0$；沿向内方向的单侧导数满足 $\partial_\gamma w(P_0)\ge0$。因此
-
-$\partial_\gamma u(P_0)\ge\varepsilon\partial_\gamma v(P_0)>0$。
+**证明** 
+令球心为原点，构造障碍函数 $v(P)=e^{-a|P|^2}-e^{-aR^2},\, a>6/R^2$ (6.3)
+在球壳 $A=\{R/2<|P|<R\}$ 内，$\Delta v=(-6a+4a^2|P|^2)e^{-a|P|^2}>0$。
+球面 $|P|=R$ 上 $v=0$，且 $v$ 沿任何向内并与内法向成锐角的方向有正方向导数。
+取充分小的 $\varepsilon>0$，令 $w=u-u(P_0)-\varepsilon v$ (6.5)
+由于球内 $u>u(P_0)$，内球面 $|P|=R/2$ 上可使 $w>0$；外球面上 $w=u-u(P_0)\ge0$。
+又 $\Delta w=-\varepsilon\Delta v<0$，故由极小值原理 $w\ge0$ 于球壳。
+特别在 $P_0$ 有 $w(P_0)=0$；沿向内方向的单侧导数满足 $\partial_\gamma w(P_0)\ge0$。
+因此 $\partial_\gamma u(P_0)\ge\varepsilon\partial_\gamma v(P_0)>0$。
 
 **※【定理】** 一般区域的边界点法向导数符号（定理 6.13）
+设连通区域 $\Omega$ 满足内切球条件：每个边界点处有完全置于 $\Omega$ 的切球。
+若非恒定调和函数 $u$ 连续到边界，并于 $P_0\in\partial\Omega$ 取得整个 $\overline\Omega$ 上的最小值且外法向导数存在，
+则 $\partial_nu(P_0)<0$。若在 $P_0$ 取得最大值，则 $\partial_nu(P_0)>0$。
 
-设连通区域 $\Omega$ 满足内切球条件(interior sphere condition)：每个边界点处有完全置于 $\Omega$ 的切球。若非恒定调和函数 $u$ 连续到边界，并于 $P_0\in\partial\Omega$ 取得整个 $\overline\Omega$ 上的最小值且外法向导数存在，则
-
-$\partial_nu(P_0)<0$。
-
-若在 $P_0$ 取得最大值，则 $\partial_nu(P_0)>0$。
-
-**证明** 取以 $P_0$ 为切点的内部球。由调和函数的极值原理，球的每个内点严格高于边界全局最小值；在该球应用定理 6.12，内法向导数严格为正，故外法向导数严格为负。最大值情形对 $-u$ 使用相同论证。
+**证明** 
+取以 $P_0$ 为切点的内部球。由调和函数的极值原理，球的每个内点严格高于边界全局最小值；在该球应用定理 6.12，内法向导数严格为正，故外法向导数严格为负。最大值情形对 $-u$ 使用相同论证。
 
 ### §6.2 应用：Laplace 方程第二边值问题解的唯一性
 
 **※【定理】** Neumann 内问题解的唯一性模常数（定理 6.14）
-
-在连通有界区域 $\Omega$ 上，考虑
-
-$\Delta u=0\,\text{于 }\Omega,\,\partial_nu|_{\partial\Omega}=g$ (6.7)
-
+在连通有界区域 $\Omega$ 上，考虑 $\Delta u=0\,\text{于 }\Omega,\,\partial_nu|_{\partial\Omega}=g$ (6.7)
 若边界满足定理 6.13 的内切球条件，并且解具有相应正则性，则任意两个解只相差一个常数。
 
-**证明** 设 $u_1,u_2$ 是两解，令 $w=u_1-u_2$；则 $\Delta w=0$ 且 $\partial_nw=0$。若 $w$ 非常数，由极值原理它在某边界点达到最小值，定理 6.13 给出该点 $\partial_nw<0$，与零 Neumann 条件矛盾。因此 $w$ 为常数。
+**证明** 
+设 $u_1,u_2$ 是两解，令 $w=u_1-u_2$；则 $\Delta w=0$ 且 $\partial_nw=0$。
+若 $w$ 非常数，由极值原理它在某边界点达到最小值，定理 6.13 给出该点 $\partial_nw<0$，与零 Neumann 条件矛盾。因此 $w$ 为常数。
 
 **※【定理】** Neumann 外问题的唯一性（定理 6.15）
-
-设三维有界障碍物外部 $Q=\mathbb R^3\setminus\overline\Omega$ 连通，且边界每点都有位于 $Q$ 内的外切于障碍物的球。考虑
-
-$\Delta u=0\,\text{于 }Q,\,\partial_\nu u|_{\partial\Omega}=g,\, u(P)\to0\ (|P|\to\infty)$ (6.8)
-
+设三维有界障碍物外部 $Q=\mathbb R^3\setminus\overline\Omega$ 连通，且边界每点都有位于 $Q$ 内的外切于障碍物的球。
+考虑 $\Delta u=0\,\text{于 }Q,\,\partial_\nu u|_{\partial\Omega}=g,\, u(P)\to0\ (|P|\to\infty)$ (6.8)
 其中 $\nu$ 为外部区域 $Q$ 在障碍物表面的单位外法向。若解存在并足够正则，则唯一。
 
-**证明** 两解差 $w$ 调和，$\partial_\nu w=0$ 于障碍物表面，且 $w\to0$ 于无穷远。任取 $\varepsilon>0$，取大球 $B_R$ 使外球面上 $|w|\le\varepsilon$。在截断区域 $Q\cap B_R$ 内，非恒定调和函数不能在内部达到最大或最小值；根据定理 6.13，也不能在障碍物边界达到严格的最大或最小值，否则会与 $\partial_\nu w=0$ 矛盾。故极值受外球面约束，$|w|\le\varepsilon$。令 $\varepsilon\to0$，得 $w\equiv0$。
+**证明** 
+两解差 $w$ 调和，$\partial_\nu w=0$ 于障碍物表面，且 $w\to0$ 于无穷远。任取 $\varepsilon>0$，取大球 $B_R$ 使外球面上 $|w|\le\varepsilon$。在截断区域 $Q\cap B_R$ 内，非恒定调和函数不能在内部达到最大或最小值；根据定理 6.13，也不能在障碍物边界达到严格的最大或最小值，否则会与 $\partial_\nu w=0$ 矛盾。故极值受外球面约束，$|w|\le\varepsilon$。令 $\varepsilon\to0$，得 $w\equiv0$。
 
-图 6.8：障碍物及其外部区域，用外切球分析边界法向导数。
-
-**※【性质】** 能量积分法证明两类问题的唯一性（注记 6.9）
-
-在连通有界区域 $\Omega$ 上，若 $\Delta w=0$ 且 $w$ 足够光滑，由 Green 第一恒等式，
-
-$E(w)=\dfrac12\displaystyle\int_\Omega|\nabla w|^2\,dx=\dfrac12\int_{\partial\Omega}w\partial_nw\,dS$。
+**※【性质】** 能量积分法证明两类问题的唯一性
+在连通有界区域 $\Omega$ 上，
+若 $\Delta w=0$ 且 $w$ 足够光滑，由 Green 第一恒等式，$E(w)=\dfrac12\displaystyle\int_\Omega|\nabla w|^2\,dx=\dfrac12\int_{\partial\Omega}w\partial_nw\,dS$。
 
 对同一 Poisson 方程两解之差，若满足齐次 Dirichlet 条件 $w|_{\partial\Omega}=0$，或齐次 Neumann 条件 $\partial_nw|_{\partial\Omega}=0$，均有 $E(w)=0$，故 $\nabla w=0$、$w$ 为常数。Dirichlet 情形再由边界值确定常数为零；Neumann 情形则仅能确定到一个加法常数。
